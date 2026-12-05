@@ -1,35 +1,42 @@
 import React from 'react';
-import { GraduationCap, Award, MapPin, Mail, Phone, ExternalLink, ShieldCheck } from 'lucide-react';
+import { MapPin, Mail, Phone, ExternalLink, ShieldCheck } from 'lucide-react';
 import { prodiInfo } from '../data/prodiData';
 
 export default function Footer({ onNavigate }) {
   return (
     <footer className="bg-[#211832] text-white pt-16 pb-12 border-t-4 border-[#FFC94A]">
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
-        
+
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-purple-900/40">
-          
+
           {/* Kolom 1: Identitas & Akreditasi */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#7543A0] to-[#43295F] flex items-center justify-center text-white border border-[#FFC94A]/30">
-                <GraduationCap className="w-7 h-7 text-[#FFC94A]" />
+              <div className="w-14 h-12 rounded-2xl bg-white p-1.5 flex items-center justify-center border border-[#FFC94A]/50 shadow-sm shrink-0 overflow-hidden">
+                <img
+                  src="/images/logo-ab.png"
+                  alt="Logo Program Studi D-III Administrasi Bisnis"
+                  className="w-full h-full object-contain"
+                />
               </div>
               <div>
-                <h4 className="font-extrabold text-base leading-snug">D-III Administrasi Bisnis</h4>
-                <p className="text-xs text-purple-200/80">Politeknik Negeri Malang</p>
+                <h4 className="font-extrabold text-base leading-snug">{prodiInfo.nama}</h4>
+                <p className="text-xs text-purple-200/80">{prodiInfo.kampus}</p>
               </div>
             </div>
 
             <p className="text-xs text-purple-200/70 leading-relaxed">
-              Program studi vokasi unggulan menghasilkan Ahli Madya Administrasi Bisnis (A.Md.A.B.) yang siap kerja, beretika, dan berdaya saing global melalui kurikulum 60% praktik industri.
+              {prodiInfo.penutup}
             </p>
 
             <div className="inline-flex items-center gap-2 bg-[#302044] border border-[#FFC94A]/30 px-3 py-1.5 rounded-xl text-xs">
-              <ShieldCheck className="w-4 h-4 text-[#FFC94A]" />
+              <ShieldCheck className="w-4 h-4 text-[#FFC94A] shrink-0" />
               <span className="font-semibold text-white">Akreditasi:</span>
-              <span className="text-[#FFC94A] font-bold">Baik Sekali (LAMEMBA)</span>
+              <span className="text-[#FFC94A] font-bold">Baik Sekali ({prodiInfo.lembagaAkreditasi})</span>
             </div>
+            <p className="text-[11px] text-purple-200/60">
+              SK {prodiInfo.skAkreditasi} • Berlaku {prodiInfo.masaBerlakuAkreditasi}
+            </p>
           </div>
 
           {/* Kolom 2: Navigasi Modul Cepat */}
@@ -44,8 +51,8 @@ export default function Footer({ onNavigate }) {
                 </button>
               </li>
               <li>
-                <button onClick={() => onNavigate('dosen')} className="hover:text-white transition-colors flex items-center gap-1.5">
-                  • Direktori Dosen Pengampu
+                <button onClick={() => onNavigate('dosen-page')} className="hover:text-white transition-colors flex items-center gap-1.5">
+                  • Daftar Dosen Pengampu (30)
                 </button>
               </li>
               <li>
@@ -55,7 +62,7 @@ export default function Footer({ onNavigate }) {
               </li>
               <li>
                 <button onClick={() => onNavigate('prestasi')} className="hover:text-white transition-colors flex items-center gap-1.5">
-                  • Rekam Jejak Prestasi
+                  • Prestasi & Kompetisi Mahasiswa
                 </button>
               </li>
               <li>
@@ -71,35 +78,38 @@ export default function Footer({ onNavigate }) {
             </ul>
           </div>
 
-          {/* Kolom 3: Layanan & Informasi */}
+          {/* Kolom 3: Layanan & Program Akademik */}
           <div>
             <h5 className="font-bold text-sm tracking-wider uppercase text-[#FFC94A] mb-4">
-              Layanan Vokasi
+              Akademik & Layanan
             </h5>
             <ul className="space-y-2 text-xs text-purple-200/80">
               <li>
                 <button onClick={() => onNavigate('polling')} className="hover:text-white transition-colors flex items-center gap-1.5">
-                  • Polling Praktikum & Kuliah Tamu
+                  • Polling Akademik Interaktif
                 </button>
               </li>
               <li>
                 <button onClick={() => onNavigate('galeri')} className="hover:text-white transition-colors flex items-center gap-1.5">
-                  • Galeri Laboratorium & Acara
+                  • Galeri PBL, Lab & Kompetisi
                 </button>
               </li>
               <li>
                 <button onClick={() => onNavigate('berita')} className="hover:text-white transition-colors flex items-center gap-1.5">
-                  • Berita Utama & Dokumentasi
+                  • Berita Utama & Capaian
                 </button>
               </li>
               <li className="pt-2 text-purple-300 font-semibold">
-                Sertifikasi Profesi:
+                Standar Vokasi & Karakter:
               </li>
               <li className="text-[11px] text-purple-200/60 pl-2">
-                • LSP Polinema – Lisensi BNSP
+                • Kurikulum OBE & OBA 2026 (KKNI Level 5)
               </li>
               <li className="text-[11px] text-purple-200/60 pl-2">
-                • PKL Industri 6 Bulan Penuh
+                • Sertifikasi SKPI (BNSP & Internasional)
+              </li>
+              <li className="text-[11px] text-purple-200/60 pl-2">
+                • Budaya Program Studi: ADIBS BerAKSI
               </li>
             </ul>
           </div>
@@ -109,7 +119,7 @@ export default function Footer({ onNavigate }) {
             <h5 className="font-bold text-sm tracking-wider uppercase text-[#FFC94A] mb-4">
               Sekretariat Jurusan
             </h5>
-            
+
             <div className="flex items-start gap-2.5 text-xs text-purple-200/80">
               <MapPin className="w-4 h-4 text-[#FFC94A] shrink-0 mt-0.5" />
               <span>
@@ -143,9 +153,9 @@ export default function Footer({ onNavigate }) {
         <div className="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-purple-200/60 gap-4">
           <p>© {new Date().getFullYear()} Program Studi D-III Administrasi Bisnis – Jurusan Administrasi Niaga, Politeknik Negeri Malang.</p>
           <p className="flex items-center gap-2">
-            <span>Didesain dengan Palet Purple–Plum–Gold</span>
+            <span>ADIBS BerAKSI</span>
             <span>•</span>
-            <span className="text-[#FFC94A]">Vokasi Kuat, Menguatkan Indonesia</span>
+            <span className="text-[#FFC94A]">Vokasi Unggul dalam Persaingan Global</span>
           </p>
         </div>
 

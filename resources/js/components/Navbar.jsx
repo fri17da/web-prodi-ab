@@ -1,286 +1,515 @@
-import React, { useState } from 'react';
-import { 
-  Menu, X, ChevronDown, GraduationCap, Award, BookOpen, 
-  Users, MessageSquare, BookMarked, BarChart3, Image, Newspaper, Home
+import React, { useState, useEffect, useRef } from 'react';
+import {
+  Menu,
+  X,
+  Award,
+  BookOpen,
+  Users,
+  MessageSquare,
+  BookMarked,
+  BarChart3,
+  Image as ImageIcon,
+  Newspaper,
+  Home,
+  Layers,
+  Monitor,
+  Briefcase,
+  Search,
+  Sparkles,
+  GraduationCap,
 } from 'lucide-react';
+import NavbarDropdown from './navbar/NavbarDropdown';
+import MobileAccordionGroup from './navbar/MobileAccordionGroup';
+import NavbarSearchModal from './navbar/NavbarSearchModal';
 
-export default function Navbar({ activeSection, setActiveSection }) {
+const PROFIL_ITEMS = [
+  {
+    id: 'profil-visi-misi',
+    label: 'Visi, Misi & Budaya',
+    icon: Sparkles,
+  },
+  {
+    id: 'profil-lulusan',
+    label: 'Profil Lulusan & Karier',
+    icon: Briefcase,
+  },
+  {
+    id: 'kurikulum-obe',
+    label: 'Kurikulum OBE 2026',
+    icon: BookOpen,
+  },
+  {
+    id: 'fasilitas-lab',
+    label: 'Fasilitas Laboratorium',
+    icon: Monitor,
+  },
+];
+
+const AKADEMIK_ITEMS = [
+  {
+    id: 'dosen-page',
+    href: '/dosen',
+    matchIds: ['dosen', 'dosen-page'],
+    label: 'Daftar Dosen (30)',
+    icon: Users,
+  },
+  {
+    id: 'alumni',
+    label: 'Direktori Alumni',
+    icon: GraduationCap,
+  },
+  {
+    id: 'prestasi',
+    label: 'Prestasi Mahasiswa',
+    icon: Award,
+  },
+  {
+    id: 'kurikulum-obe',
+    label: 'Kurikulum & CPL',
+    icon: Layers,
+  },
+];
+
+const LAYANAN_ITEMS = [
+  {
+    id: 'polling',
+    label: 'Polling Akademik',
+    icon: BarChart3,
+  },
+  {
+    id: 'galeri',
+    label: 'Galeri Dokumentasi',
+    icon: ImageIcon,
+  },
+];
+
+export default function Navbar({ activeSection, onNavigate }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [dropdownAkademik, setDropdownAkademik] = useState(false);
-  const [dropdownLayanan, setDropdownLayanan] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState(null); // null | 'profil' | 'akademik' | 'layanan'
+  const [mobileAccordion, setMobileAccordion] = useState({
+    profil: false,
+    akademik: true,
+    layanan: false,
+  });
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-  const navigateTo = (sectionId) => {
-    setActiveSection(sectionId);
-    setMobileMenuOpen(false);
-    setDropdownAkademik(false);
-    setDropdownLayanan(false);
+  const navContainerRef = useRef(null);
+  const profilBtnRef = useRef(null);
+  const akademikBtnRef = useRef(null);
+  const layananBtnRef = useRef(null);
+  const closeTimeoutRef = useRef(null);
+  const hoverOpenedAtRef = useRef({ key: null, time: 0 });
 
-    const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 16);
+    };
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  useEffect(() => {
+    const handlePointerDown = (event) => {
+      if (navContainerRef.current && !navContainerRef.current.contains(event.target)) {
+        setOpenDropdown(null);
+        setMobileMenuOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        const previous = openDropdown;
+        setOpenDropdown(null);
+        setMobileMenuOpen(false);
+        if (previous === 'profil') profilBtnRef.current?.focus();
+        if (previous === 'akademik') akademikBtnRef.current?.focus();
+        if (previous === 'layanan') layananBtnRef.current?.focus();
+      }
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        setOpenDropdown(null);
+        setMobileMenuOpen(false);
+        setSearchOpen(true);
+      }
+    };
+
+    document.addEventListener('mousedown', handlePointerDown);
+    document.addEventListener('touchstart', handlePointerDown, { passive: true });
+    document.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown);
+      document.removeEventListener('touchstart', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+      if (closeTimeoutRef.current) clearTimeout(closeTimeoutRef.current);
+    };
+  }, [openDropdown]);
+
+  const clearCloseTimer = () => {
+    if (closeTimeoutRef.current) {
+      clearTimeout(closeTimeoutRef.current);
+      closeTimeoutRef.current = null;
     }
   };
 
+  const handleHoverOpen = (key) => {
+    clearCloseTimer();
+    if (openDropdown !== key) {
+      hoverOpenedAtRef.current = { key, time: Date.now() };
+      setOpenDropdown(key);
+    }
+  };
+
+  const handleScheduleClose = () => {
+    clearCloseTimer();
+    closeTimeoutRef.current = setTimeout(() => {
+      setOpenDropdown(null);
+    }, 150);
+  };
+
+  const handleToggleClick = (key) => {
+    clearCloseTimer();
+    const justOpenedViaHover =
+      hoverOpenedAtRef.current.key === key && Date.now() - hoverOpenedAtRef.current.time < 350;
+
+    if (justOpenedViaHover && openDropdown === key) {
+      // Keep open if click immediately followed hover (mouse/automated click)
+      hoverOpenedAtRef.current = { key: null, time: 0 };
+      return;
+    }
+
+    setOpenDropdown((prev) => (prev === key ? null : key));
+  };
+
+  const handleLinkClick = (e, sectionId) => {
+    e.preventDefault();
+    clearCloseTimer();
+    setOpenDropdown(null);
+    setMobileMenuOpen(false);
+    onNavigate(sectionId);
+  };
+
+  const toggleAccordion = (key) => {
+    setMobileAccordion((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
+
+  const directLinkClass = (sectionId) =>
+    `cursor-pointer px-3 py-2 text-[13px] font-semibold transition-all duration-[250ms] flex items-center gap-1.5 whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4B400] ${
+      activeSection === sectionId
+        ? 'bg-[#4B2E83] text-white rounded-full shadow-sm shadow-[#4B2E83]/25'
+        : 'text-[#211832] hover:bg-[#4B2E83]/10 hover:text-[#4B2E83] rounded-[10px]'
+    }`;
+
   return (
-    <header className="w-full z-50 sticky top-0 shadow-sm transition-all">
-      {/* Top Bar Gelap Institusional */}
+    <>
+      {/* Top Bar Institusional */}
       <div className="bg-[#211832] text-white text-xs py-2 px-4 sm:px-8 border-b border-[#302044]">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-1.5 sm:gap-4">
           <div className="flex items-center gap-2 tracking-wide font-medium">
-            <span className="inline-flex items-center gap-1.5 bg-[#FFC94A] text-[#211832] font-extrabold px-2 py-0.5 rounded text-[10px] tracking-wider uppercase">
-              <Award className="w-3 h-3" /> AKREDITASI BAIK SEKALI
+            <span className="inline-flex items-center gap-1.5 bg-[#F4B400] text-[#211832] font-extrabold px-2.5 py-0.5 rounded-full text-[10px] tracking-wider uppercase">
+              <Award className="w-3 h-3" aria-hidden="true" /> AKREDITASI BAIK SEKALI
             </span>
-            <span className="hidden sm:inline text-purple-200/60">•</span>
-            <span className="text-purple-100/90 hidden sm:inline">LAMEMBA / BAN-PT</span>
+            <span className="hidden md:inline text-purple-200/50">•</span>
+            <span className="text-purple-100/90 hidden md:inline text-[11px]">
+              LAMEMBA SK No. 2264/DE/A.5/AR.10/V/2025 (2025–2030)
+            </span>
           </div>
-          <div className="flex items-center gap-3 text-purple-200/80 text-[11px] font-medium tracking-wide">
+          <div className="flex items-center gap-2.5 text-purple-200/85 text-[11px] font-medium tracking-wide">
             <span>JURUSAN ADMINISTRASI NIAGA</span>
-            <span>•</span>
-            <span className="text-[#FFC94A] font-semibold">POLITEKNIK NEGERI MALANG</span>
+            <span className="text-purple-200/40">•</span>
+            <span className="text-[#F4B400] font-semibold">POLITEKNIK NEGERI MALANG</span>
           </div>
         </div>
       </div>
 
-      {/* Main Header Navbar Putih Formal */}
-      <nav className="bg-white/95 backdrop-blur-md border-b border-[#E6DDF0]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 flex justify-between items-center h-20">
-          
-          {/* Logo & Brand Identity */}
-          <div 
-            onClick={() => navigateTo('beranda')}
-            className="flex items-center gap-3.5 cursor-pointer group select-none"
+      {/* Floating Sticky Navbar Wrapper */}
+      <header
+        ref={navContainerRef}
+        className="sticky top-3 z-50 px-3 sm:px-6 lg:px-8 pt-3"
+      >
+        <div className="max-w-7xl mx-auto relative">
+          <nav
+            aria-label="Navigasi utama Program Studi D-III Administrasi Bisnis"
+            className={`rounded-[18px] sm:rounded-[20px] px-4 sm:px-6 lg:px-7 h-[74px] sm:h-[78px] flex items-center justify-between gap-3 border transition-all duration-[250ms] ease-out ${
+              scrolled
+                ? 'bg-white/88 backdrop-blur-md border-[#E6DDF0] shadow-[0_14px_38px_-10px_rgba(75,46,131,0.20)]'
+                : 'bg-white border-[#E6DDF0]/90 shadow-[0_10px_30px_-10px_rgba(75,46,131,0.12)]'
+            }`}
           >
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#7543A0] via-[#43295F] to-[#211832] flex items-center justify-center text-white shadow-md shadow-purple-900/10 group-hover:scale-105 transition-transform">
-              <GraduationCap className="w-7 h-7 text-[#FFC94A]" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="font-extrabold text-[#211832] tracking-tight text-lg">D-III Administrasi Bisnis</span>
-                <span className="hidden md:inline-block text-[11px] font-bold text-[#7543A0] bg-[#F7F3FC] border border-[#E6DDF0] px-2 py-0.5 rounded-full">
-                  A.Md.A.B.
-                </span>
+            {/* Logo + Nama Program Studi (Kiri) */}
+            <a
+              href="#beranda"
+              onClick={(e) => handleLinkClick(e, 'beranda')}
+              className="flex items-center gap-3 group select-none shrink-0 rounded-[12px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4B2E83]"
+            >
+              <div className="w-12 h-11 sm:w-14 sm:h-12 rounded-[14px] bg-white border border-[#E6DDF0] shadow-sm flex items-center justify-center p-1 group-hover:scale-105 group-hover:border-[#4B2E83]/40 transition-all duration-[250ms] overflow-hidden">
+                <img
+                  src="/images/logo-ab.png"
+                  alt="Logo Program Studi D-III Administrasi Bisnis Polinema"
+                  className="w-full h-full object-contain"
+                />
               </div>
-              <p className="text-xs text-[#6D5B82] font-medium tracking-wide">
-                Politeknik Negeri Malang
-              </p>
-            </div>
-          </div>
+              <div className="leading-tight">
+                <div className="font-extrabold text-[#211832] tracking-tight text-sm sm:text-base group-hover:text-[#4B2E83] transition-colors duration-[250ms]">
+                  D-III Administrasi Bisnis
+                </div>
+                <p className="text-[11px] text-[#6D5B82] font-medium">Politeknik Negeri Malang</p>
+              </div>
+            </a>
 
-          {/* Desktop Navigation Links */}
-          <div className="hidden lg:flex items-center gap-1 xl:gap-2">
-            
-            <button
-              onClick={() => navigateTo('beranda')}
-              className={`px-3.5 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-1.5 ${
-                activeSection === 'beranda'
-                  ? 'bg-[#7543A0] text-white shadow-sm'
-                  : 'text-[#302044] hover:text-[#7543A0] hover:bg-[#F7F3FC]'
-              }`}
-            >
-              <Home className="w-4 h-4" /> Beranda
-            </button>
+            {/* Desktop Menu (Kanan) */}
+            <div className="hidden lg:flex items-center gap-1 xl:gap-1.5">
+              {/* Home */}
+              <a
+                href="#beranda"
+                onClick={(e) => handleLinkClick(e, 'beranda')}
+                aria-current={activeSection === 'beranda' ? 'page' : undefined}
+                className={directLinkClass('beranda')}
+              >
+                <Home
+                  className={`w-3.5 h-3.5 ${activeSection === 'beranda' ? 'text-[#F4B400]' : ''}`}
+                  aria-hidden="true"
+                />
+                <span>Home</span>
+              </a>
 
-            {/* Dropdown 1: Direktori Akademik */}
-            <div className="relative">
+              {/* Profil Dropdown */}
+              <NavbarDropdown
+                id="dropdown-profil"
+                label="Profil"
+                items={PROFIL_ITEMS}
+                activeSection={activeSection}
+                isOpen={openDropdown === 'profil'}
+                onHoverOpen={() => handleHoverOpen('profil')}
+                onScheduleClose={handleScheduleClose}
+                onToggleClick={() => handleToggleClick('profil')}
+                onClose={() => setOpenDropdown(null)}
+                onSelect={handleLinkClick}
+                buttonRef={profilBtnRef}
+              />
+
+              {/* Direktori Akademik Dropdown */}
+              <NavbarDropdown
+                id="dropdown-direktori-akademik"
+                label="Direktori Akademik"
+                items={AKADEMIK_ITEMS}
+                activeSection={activeSection}
+                isOpen={openDropdown === 'akademik'}
+                onHoverOpen={() => handleHoverOpen('akademik')}
+                onScheduleClose={handleScheduleClose}
+                onToggleClick={() => handleToggleClick('akademik')}
+                onClose={() => setOpenDropdown(null)}
+                onSelect={handleLinkClick}
+                buttonRef={akademikBtnRef}
+              />
+
+              {/* Layanan & Arsip Dropdown */}
+              <NavbarDropdown
+                id="dropdown-layanan-arsip"
+                label="Layanan & Arsip"
+                items={LAYANAN_ITEMS}
+                activeSection={activeSection}
+                isOpen={openDropdown === 'layanan'}
+                onHoverOpen={() => handleHoverOpen('layanan')}
+                onScheduleClose={handleScheduleClose}
+                onToggleClick={() => handleToggleClick('layanan')}
+                onClose={() => setOpenDropdown(null)}
+                onSelect={handleLinkClick}
+                buttonRef={layananBtnRef}
+                align="right"
+              />
+
+              {/* Berita */}
+              <a
+                href="#berita"
+                onClick={(e) => handleLinkClick(e, 'berita')}
+                aria-current={activeSection === 'berita' ? 'page' : undefined}
+                className={directLinkClass('berita')}
+              >
+                <span>Berita</span>
+              </a>
+
+              {/* Forum */}
+              <a
+                href="#forum"
+                onClick={(e) => handleLinkClick(e, 'forum')}
+                aria-current={activeSection === 'forum' ? 'page' : undefined}
+                className={directLinkClass('forum')}
+              >
+                <span>Forum</span>
+              </a>
+
+              {/* Buku Tamu */}
+              <a
+                href="#buku-tamu"
+                onClick={(e) => handleLinkClick(e, 'buku-tamu')}
+                aria-current={activeSection === 'buku-tamu' ? 'page' : undefined}
+                className={directLinkClass('buku-tamu')}
+              >
+                <span>Buku Tamu</span>
+              </a>
+
+              {/* Search Button */}
               <button
-                onClick={() => setDropdownAkademik(!dropdownAkademik)}
-                onBlur={() => setTimeout(() => setDropdownAkademik(false), 200)}
-                className={`px-3.5 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-1.5 ${
-                  ['dosen', 'alumni', 'prestasi'].includes(activeSection)
-                    ? 'bg-[#7543A0]/10 text-[#7543A0]'
-                    : 'text-[#302044] hover:text-[#7543A0] hover:bg-[#F7F3FC]'
+                type="button"
+                onClick={() => {
+                  setOpenDropdown(null);
+                  setSearchOpen(true);
+                }}
+                aria-label="Buka pencarian informasi prodi"
+                className="cursor-pointer ml-1 inline-flex items-center gap-1.5 px-3 py-2 rounded-[10px] border border-[#E6DDF0] bg-[#F5F2FF] hover:bg-[#4B2E83] text-[#4B2E83] hover:text-white text-[13px] font-semibold transition-all duration-[250ms] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4B400]"
+              >
+                <Search className="w-3.5 h-3.5" aria-hidden="true" />
+                <span className="hidden xl:inline">Search</span>
+              </button>
+            </div>
+
+            {/* Mobile Controls: Search + Hamburger */}
+            <div className="flex lg:hidden items-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  setSearchOpen(true);
+                }}
+                aria-label="Buka pencarian informasi prodi"
+                className="p-2.5 rounded-[10px] text-[#4B2E83] bg-[#F5F2FF] hover:bg-[#4B2E83] hover:text-white border border-[#E6DDF0] transition-colors duration-[250ms] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4B2E83]"
+              >
+                <Search className="w-4 h-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen((prev) => !prev)}
+                aria-expanded={mobileMenuOpen}
+                aria-controls="mobile-navigation-drawer"
+                aria-label={mobileMenuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
+                className="p-2.5 rounded-[10px] text-[#211832] bg-[#F5F2FF] hover:bg-[#4B2E83]/10 border border-[#E6DDF0] transition-colors duration-[250ms] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4B2E83]"
+              >
+                {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              </button>
+            </div>
+          </nav>
+
+          {/* Mobile Expandable Accordion Drawer (Floating Overlay) */}
+          {mobileMenuOpen && (
+            <div
+              id="mobile-navigation-drawer"
+              className="lg:hidden absolute left-0 right-0 top-full mt-2.5 bg-white/98 backdrop-blur-xl rounded-[20px] border border-[#E6DDF0] p-4 space-y-2.5 shadow-[0_22px_50px_-12px_rgba(33,24,50,0.28)] max-h-[78vh] overflow-y-auto z-50"
+            >
+              {/* Home */}
+              <a
+                href="#beranda"
+                onClick={(e) => handleLinkClick(e, 'beranda')}
+                className={`w-full px-4 py-3 rounded-[12px] text-sm font-bold flex items-center gap-2.5 transition-colors duration-[250ms] ${
+                  activeSection === 'beranda'
+                    ? 'bg-[#4B2E83] text-white'
+                    : 'text-[#211832] hover:bg-[#F5F2FF] hover:text-[#4B2E83]'
                 }`}
               >
-                <BookOpen className="w-4 h-4" />
-                Direktori Akademik
-                <ChevronDown className={`w-3.5 h-3.5 transition-transform ${dropdownAkademik ? 'rotate-180' : ''}`} />
-              </button>
+                <Home
+                  className={`w-4 h-4 ${activeSection === 'beranda' ? 'text-[#F4B400]' : 'text-[#4B2E83]'}`}
+                  aria-hidden="true"
+                />
+                Home
+              </a>
 
-              {dropdownAkademik && (
-                <div className="absolute top-full mt-2 w-56 bg-white rounded-2xl shadow-xl border border-[#E6DDF0] py-2 z-50 animate-in fade-in slide-in-from-top-2">
-                  <button
-                    onClick={() => navigateTo('dosen')}
-                    className="w-full text-left px-4 py-2.5 text-sm text-[#302044] hover:bg-[#F7F3FC] hover:text-[#7543A0] flex items-center gap-2.5 font-medium"
-                  >
-                    <Users className="w-4 h-4 text-[#7543A0]" /> Daftar Dosen
-                  </button>
-                  <button
-                    onClick={() => navigateTo('alumni')}
-                    className="w-full text-left px-4 py-2.5 text-sm text-[#302044] hover:bg-[#F7F3FC] hover:text-[#7543A0] flex items-center gap-2.5 font-medium"
-                  >
-                    <GraduationCap className="w-4 h-4 text-[#7543A0]" /> Direktori Alumni
-                  </button>
-                  <button
-                    onClick={() => navigateTo('prestasi')}
-                    className="w-full text-left px-4 py-2.5 text-sm text-[#302044] hover:bg-[#F7F3FC] hover:text-[#7543A0] flex items-center gap-2.5 font-medium"
-                  >
-                    <Award className="w-4 h-4 text-[#FFC94A]" /> Prestasi Mahasiswa
-                  </button>
-                </div>
-              )}
+              {/* Accordion: Profil */}
+              <MobileAccordionGroup
+                id="mobile-accordion-profil"
+                label="Profil"
+                icon={Layers}
+                items={PROFIL_ITEMS}
+                isExpanded={mobileAccordion.profil}
+                activeSection={activeSection}
+                onToggle={() => toggleAccordion('profil')}
+                onSelect={handleLinkClick}
+              />
+
+              {/* Accordion: Direktori Akademik */}
+              <MobileAccordionGroup
+                id="mobile-accordion-akademik"
+                label="Direktori Akademik"
+                icon={BookOpen}
+                items={AKADEMIK_ITEMS}
+                isExpanded={mobileAccordion.akademik}
+                activeSection={activeSection}
+                onToggle={() => toggleAccordion('akademik')}
+                onSelect={handleLinkClick}
+              />
+
+              {/* Accordion: Layanan & Arsip */}
+              <MobileAccordionGroup
+                id="mobile-accordion-layanan"
+                label="Layanan & Arsip"
+                icon={BookMarked}
+                items={LAYANAN_ITEMS}
+                isExpanded={mobileAccordion.layanan}
+                activeSection={activeSection}
+                onToggle={() => toggleAccordion('layanan')}
+                onSelect={handleLinkClick}
+              />
+
+              {/* Direct Mobile Links */}
+              <div className="space-y-1 pt-1">
+                <a
+                  href="#berita"
+                  onClick={(e) => handleLinkClick(e, 'berita')}
+                  className={`px-4 py-2.5 rounded-[10px] text-sm font-semibold flex items-center gap-2.5 transition-colors duration-[250ms] ${
+                    activeSection === 'berita'
+                      ? 'bg-[#4B2E83] text-white'
+                      : 'text-[#211832] hover:bg-[#F5F2FF] hover:text-[#4B2E83]'
+                  }`}
+                >
+                  <Newspaper
+                    className={`w-4 h-4 ${activeSection === 'berita' ? 'text-[#F4B400]' : 'text-[#4B2E83]'}`}
+                    aria-hidden="true"
+                  />
+                  Berita
+                </a>
+                <a
+                  href="#forum"
+                  onClick={(e) => handleLinkClick(e, 'forum')}
+                  className={`px-4 py-2.5 rounded-[10px] text-sm font-semibold flex items-center gap-2.5 transition-colors duration-[250ms] ${
+                    activeSection === 'forum'
+                      ? 'bg-[#4B2E83] text-white'
+                      : 'text-[#211832] hover:bg-[#F5F2FF] hover:text-[#4B2E83]'
+                  }`}
+                >
+                  <MessageSquare
+                    className={`w-4 h-4 ${activeSection === 'forum' ? 'text-[#F4B400]' : 'text-[#4B2E83]'}`}
+                    aria-hidden="true"
+                  />
+                  Forum
+                </a>
+                <a
+                  href="#buku-tamu"
+                  onClick={(e) => handleLinkClick(e, 'buku-tamu')}
+                  className={`px-4 py-2.5 rounded-[10px] text-sm font-semibold flex items-center gap-2.5 transition-colors duration-[250ms] ${
+                    activeSection === 'buku-tamu'
+                      ? 'bg-[#4B2E83] text-white'
+                      : 'text-[#211832] hover:bg-[#F5F2FF] hover:text-[#4B2E83]'
+                  }`}
+                >
+                  <BookMarked
+                    className={`w-4 h-4 ${activeSection === 'buku-tamu' ? 'text-[#F4B400]' : 'text-[#4B2E83]'}`}
+                    aria-hidden="true"
+                  />
+                  Buku Tamu
+                </a>
+              </div>
             </div>
-
-            {/* Dropdown 2: Layanan & Arsip */}
-            <div className="relative">
-              <button
-                onClick={() => setDropdownLayanan(!dropdownLayanan)}
-                onBlur={() => setTimeout(() => setDropdownLayanan(false), 200)}
-                className={`px-3.5 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-1.5 ${
-                  ['polling', 'galeri'].includes(activeSection)
-                    ? 'bg-[#7543A0]/10 text-[#7543A0]'
-                    : 'text-[#302044] hover:text-[#7543A0] hover:bg-[#F7F3FC]'
-                }`}
-              >
-                <BookMarked className="w-4 h-4" />
-                Layanan & Arsip
-                <ChevronDown className={`w-3.5 h-3.5 transition-transform ${dropdownLayanan ? 'rotate-180' : ''}`} />
-              </button>
-
-              {dropdownLayanan && (
-                <div className="absolute top-full mt-2 w-56 bg-white rounded-2xl shadow-xl border border-[#E6DDF0] py-2 z-50 animate-in fade-in slide-in-from-top-2">
-                  <button
-                    onClick={() => navigateTo('polling')}
-                    className="w-full text-left px-4 py-2.5 text-sm text-[#302044] hover:bg-[#F7F3FC] hover:text-[#7543A0] flex items-center gap-2.5 font-medium"
-                  >
-                    <BarChart3 className="w-4 h-4 text-[#7543A0]" /> Polling Akademik
-                  </button>
-                  <button
-                    onClick={() => navigateTo('galeri')}
-                    className="w-full text-left px-4 py-2.5 text-sm text-[#302044] hover:bg-[#F7F3FC] hover:text-[#7543A0] flex items-center gap-2.5 font-medium"
-                  >
-                    <Image className="w-4 h-4 text-[#7543A0]" /> Galeri Dokumentasi
-                  </button>
-                </div>
-              )}
-            </div>
-
-            <button
-              onClick={() => navigateTo('forum')}
-              className={`px-3.5 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-1.5 ${
-                activeSection === 'forum'
-                  ? 'bg-[#7543A0] text-white shadow-sm'
-                  : 'text-[#302044] hover:text-[#7543A0] hover:bg-[#F7F3FC]'
-              }`}
-            >
-              <MessageSquare className="w-4 h-4" /> Forum
-            </button>
-
-            <button
-              onClick={() => navigateTo('buku-tamu')}
-              className={`px-3.5 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-1.5 ${
-                activeSection === 'buku-tamu'
-                  ? 'bg-[#7543A0] text-white shadow-sm'
-                  : 'text-[#302044] hover:text-[#7543A0] hover:bg-[#F7F3FC]'
-              }`}
-            >
-              <BookMarked className="w-4 h-4" /> Buku Tamu
-            </button>
-
-            <button
-              onClick={() => navigateTo('berita')}
-              className={`px-3.5 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-1.5 ${
-                activeSection === 'berita'
-                  ? 'bg-[#7543A0] text-white shadow-sm'
-                  : 'text-[#302044] hover:text-[#7543A0] hover:bg-[#F7F3FC]'
-              }`}
-            >
-              <Newspaper className="w-4 h-4" /> Berita
-            </button>
-
-            {/* Quick Action Button */}
-            <button
-              onClick={() => navigateTo('polling')}
-              className="ml-3 bg-gradient-to-r from-[#FFC94A] to-[#D97706] hover:from-[#FFD875] hover:to-[#FFC94A] text-[#211832] font-bold text-xs uppercase tracking-wider px-4 py-2.5 rounded-xl shadow-md transition-all hover:scale-105 active:scale-95"
-            >
-              Isi Polling
-            </button>
-          </div>
-
-          {/* Mobile Hamburger Toggle */}
-          <div className="flex lg:hidden">
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-xl text-[#302044] hover:bg-[#F7F3FC] border border-[#E6DDF0]"
-              aria-label="Buka Menu"
-            >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
-          </div>
-
+          )}
         </div>
+      </header>
 
-        {/* Mobile Dropdown Drawer */}
-        {mobileMenuOpen && (
-          <div className="lg:hidden bg-white border-t border-[#E6DDF0] px-4 pt-3 pb-6 space-y-1 shadow-lg max-h-[85vh] overflow-y-auto">
-            <button
-              onClick={() => navigateTo('beranda')}
-              className="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-[#302044] hover:bg-[#F7F3FC] flex items-center gap-2"
-            >
-              <Home className="w-4 h-4 text-[#7543A0]" /> Beranda
-            </button>
-
-            <div className="pt-2 pb-1 px-4 text-[11px] font-bold text-[#6D5B82] uppercase tracking-wider">
-              Direktori Akademik
-            </div>
-            <button
-              onClick={() => navigateTo('dosen')}
-              className="w-full text-left px-6 py-2 rounded-xl text-sm text-[#302044] hover:bg-[#F7F3FC] flex items-center gap-2"
-            >
-              <Users className="w-4 h-4 text-[#7543A0]" /> Daftar Dosen
-            </button>
-            <button
-              onClick={() => navigateTo('alumni')}
-              className="w-full text-left px-6 py-2 rounded-xl text-sm text-[#302044] hover:bg-[#F7F3FC] flex items-center gap-2"
-            >
-              <GraduationCap className="w-4 h-4 text-[#7543A0]" /> Direktori Alumni
-            </button>
-            <button
-              onClick={() => navigateTo('prestasi')}
-              className="w-full text-left px-6 py-2 rounded-xl text-sm text-[#302044] hover:bg-[#F7F3FC] flex items-center gap-2"
-            >
-              <Award className="w-4 h-4 text-[#FFC94A]" /> Prestasi Mahasiswa
-            </button>
-
-            <div className="pt-2 pb-1 px-4 text-[11px] font-bold text-[#6D5B82] uppercase tracking-wider">
-              Layanan & Arsip
-            </div>
-            <button
-              onClick={() => navigateTo('polling')}
-              className="w-full text-left px-6 py-2 rounded-xl text-sm text-[#302044] hover:bg-[#F7F3FC] flex items-center gap-2"
-            >
-              <BarChart3 className="w-4 h-4 text-[#7543A0]" /> Polling Akademik
-            </button>
-            <button
-              onClick={() => navigateTo('galeri')}
-              className="w-full text-left px-6 py-2 rounded-xl text-sm text-[#302044] hover:bg-[#F7F3FC] flex items-center gap-2"
-            >
-              <Image className="w-4 h-4 text-[#7543A0]" /> Galeri Dokumentasi
-            </button>
-
-            <div className="pt-2 pb-1 px-4 text-[11px] font-bold text-[#6D5B82] uppercase tracking-wider">
-              Interaksi & Informasi
-            </div>
-            <button
-              onClick={() => navigateTo('forum')}
-              className="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-[#302044] hover:bg-[#F7F3FC] flex items-center gap-2"
-            >
-              <MessageSquare className="w-4 h-4 text-[#7543A0]" /> Forum Mahasiswa & Alumni
-            </button>
-            <button
-              onClick={() => navigateTo('buku-tamu')}
-              className="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-[#302044] hover:bg-[#F7F3FC] flex items-center gap-2"
-            >
-              <BookMarked className="w-4 h-4 text-[#7543A0]" /> Buku Tamu Digital
-            </button>
-            <button
-              onClick={() => navigateTo('berita')}
-              className="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-[#302044] hover:bg-[#F7F3FC] flex items-center gap-2"
-            >
-              <Newspaper className="w-4 h-4 text-[#7543A0]" /> Berita & Dokumentasi
-            </button>
-          </div>
-        )}
-      </nav>
-    </header>
+      {/* Global Search Modal */}
+      <NavbarSearchModal
+        isOpen={searchOpen}
+        onClose={() => setSearchOpen(false)}
+        onNavigate={onNavigate}
+      />
+    </>
   );
 }

@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+  --font-family-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --color-bg-main: #F7F3FC;
+  --color-prodi-dark: #211832;
+  --color-prodi-mid: #302044;
+  --color-prodi-purple: #7543A0;
+  --color-prodi-plum: #43295F;
+  --color-prodi-secondary: #6D5B82;
+  --color-prodi-gold: #FFC94A;
+  --color-prodi-gold-hover: #FFD875;
+  --color-prodi-gold-dark: #D97706;
+  --color-prodi-border: #E6DDF0;
+}
+
+* {
+  font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #F7F3FC;
+  color: #211832;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}

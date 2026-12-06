@@ -5,5 +5,5 @@
 !.env.example
 database/database.sqlite
 node_modules
-vendor
 tests
+vendor

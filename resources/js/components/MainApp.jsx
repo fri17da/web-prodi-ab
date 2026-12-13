@@ -1,9 +1,13 @@
 import React, { useState, useCallback, useEffect } from 'react';
 import Navbar from './Navbar';
 import HeroSection from './HeroSection';
+import SambutanSection from './SambutanSection';
+import InformasiAkademikSection from './InformasiAkademikSection';
 import ProfilKurikulumSection from './ProfilKurikulumSection';
 import DosenSection from './DosenSection';
 import DosenPage from './DosenPage';
+import MitraSection from './MitraSection';
+import MitraPage from './MitraPage';
 import AlumniSection from './AlumniSection';
 import PrestasiSection from './PrestasiSection';
 import ForumSection from './ForumSection';
@@ -15,6 +19,8 @@ import Footer from './Footer';
 
 const SECTION_IDS = [
   'beranda',
+  'tentang-kami',
+  'informasi-akademik',
   'profil-visi-misi',
   'profil-lulusan',
   'kurikulum-obe',
@@ -23,6 +29,7 @@ const SECTION_IDS = [
   'dosen',
   'alumni',
   'prestasi',
+  'mitra',
   'forum',
   'buku-tamu',
   'polling',
@@ -35,14 +42,29 @@ function isDosenPath(pathname) {
   return normalized === 'dosen' || normalized === 'akademik/dosen';
 }
 
+function isMitraPath(pathname) {
+  const normalized = pathname.replace(/^\/+|\/+$/g, '');
+  return normalized === 'mitra' || normalized === 'akademik/mitra';
+}
+
+function resolveInitialRoute(pathname) {
+  if (isDosenPath(pathname)) return 'dosen';
+  if (isMitraPath(pathname)) return 'mitra';
+  return 'home';
+}
+
 export default function MainApp() {
   const [currentRoute, setCurrentRoute] = useState(() =>
-    isDosenPath(window.location.pathname) ? 'dosen' : 'home'
+    resolveInitialRoute(window.location.pathname)
   );
-  const [activeSection, setActiveSection] = useState(() =>
-    isDosenPath(window.location.pathname) ? 'dosen-page' : 'beranda'
-  );
+  const [activeSection, setActiveSection] = useState(() => {
+    const route = resolveInitialRoute(window.location.pathname);
+    if (route === 'dosen') return 'dosen-page';
+    if (route === 'mitra') return 'mitra-page';
+    return 'beranda';
+  });
   const [dosenSearchQuery, setDosenSearchQuery] = useState('');
+  const [mitraSearchQuery, setMitraSearchQuery] = useState('');
   const [showBeritaModal, setShowBeritaModal] = useState(false);
 
   const openDosenPage = useCallback((initialQuery = '') => {
@@ -55,8 +77,19 @@ export default function MainApp() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
+  const openMitraPage = useCallback((initialQuery = '') => {
+    setMitraSearchQuery(initialQuery);
+    setCurrentRoute('mitra');
+    setActiveSection('mitra-page');
+    if (!isMitraPath(window.location.pathname)) {
+      window.history.pushState({ route: 'mitra' }, '', '/mitra');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
   const handleBackHome = useCallback(() => {
     setDosenSearchQuery('');
+    setMitraSearchQuery('');
     setCurrentRoute('home');
     setActiveSection('beranda');
     if (window.location.pathname !== '/') {
@@ -69,6 +102,11 @@ export default function MainApp() {
     (sectionId, optionalQuery = '') => {
       if (sectionId === 'dosen-page') {
         openDosenPage(optionalQuery);
+        return;
+      }
+
+      if (sectionId === 'mitra-page') {
+        openMitraPage(optionalQuery);
         return;
       }
 
@@ -94,7 +132,7 @@ export default function MainApp() {
         }
       });
     },
-    [currentRoute, openDosenPage]
+    [currentRoute, openDosenPage, openMitraPage]
   );
 
   // Sync browser back/forward history
@@ -103,6 +141,10 @@ export default function MainApp() {
       if (isDosenPath(window.location.pathname)) {
         setCurrentRoute('dosen');
         setActiveSection('dosen-page');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (isMitraPath(window.location.pathname)) {
+        setCurrentRoute('mitra');
+        setActiveSection('mitra-page');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
         setCurrentRoute('home');
@@ -124,6 +166,12 @@ export default function MainApp() {
     if (isDosenPath(window.location.pathname)) {
       setCurrentRoute('dosen');
       setActiveSection('dosen-page');
+      return;
+    }
+
+    if (isMitraPath(window.location.pathname)) {
+      setCurrentRoute('mitra');
+      setActiveSection('mitra-page');
       return;
     }
 
@@ -188,15 +236,26 @@ export default function MainApp() {
             onBackHome={handleBackHome}
             initialQuery={dosenSearchQuery}
           />
+        ) : currentRoute === 'mitra' ? (
+          <MitraPage
+            onBackHome={handleBackHome}
+            initialQuery={mitraSearchQuery}
+          />
         ) : (
           <>
-            {/* Fitur 1: Hero 2-Kolom + 4 Kartu Metrik */}
-            <HeroSection
+            {/* Fitur 1: Hero Campus Banner + Quick Access 4 Menu */}
+            <HeroSection onNavigate={handleNavigate} />
+
+            {/* Sambutan / Mengenal Administrasi Bisnis + 4 Metrik Utama */}
+            <SambutanSection onNavigate={handleNavigate} />
+
+            {/* Informasi Akademik, Pengumuman, Kegiatan & Agenda */}
+            <InformasiAkademikSection
               onNavigate={handleNavigate}
               onOpenBeritaModal={() => setShowBeritaModal(true)}
             />
 
-            {/* Profil, Visi Misi, ADIBS BerAKSI, KKNI Level 5, Kurikulum OBE/OBA 2026, Fasilitas & Bento Grid */}
+            {/* Profil, Visi Misi, ADBIS BerAKSI, KKNI Level 5, Kurikulum OBE/OBA 2026, Fasilitas & Bento Grid */}
             <ProfilKurikulumSection onNavigate={handleNavigate} />
 
             {/* Fitur 2: Highlight 8 Dosen + CTA ke Halaman Lengkap /dosen */}
@@ -207,6 +266,9 @@ export default function MainApp() {
 
             {/* Fitur 4: Prestasi & Kompetisi Mahasiswa */}
             <PrestasiSection />
+
+            {/* Mitra Jurusan Administrasi Niaga (82 Perusahaan & Instansi) */}
+            <MitraSection onOpenMitraPage={() => openMitraPage()} />
 
             {/* Fitur 5: Forum Interaksi Alumni & Mahasiswa (localStorage) */}
             <ForumSection />

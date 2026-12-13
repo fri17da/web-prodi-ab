@@ -66,6 +66,11 @@ export default function Footer({ onNavigate }) {
                 </button>
               </li>
               <li>
+                <button onClick={() => onNavigate('mitra-page')} className="hover:text-white transition-colors flex items-center gap-1.5">
+                  • Mitra Jurusan (82 Instansi)
+                </button>
+              </li>
+              <li>
                 <button onClick={() => onNavigate('forum')} className="hover:text-white transition-colors flex items-center gap-1.5">
                   • Forum Mahasiswa & Alumni
                 </button>
@@ -109,7 +114,7 @@ export default function Footer({ onNavigate }) {
                 • Sertifikasi SKPI (BNSP & Internasional)
               </li>
               <li className="text-[11px] text-purple-200/60 pl-2">
-                • Budaya Program Studi: ADIBS BerAKSI
+                • Budaya Program Studi: ADBIS BerAKSI
               </li>
             </ul>
           </div>

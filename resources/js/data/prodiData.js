@@ -19,7 +19,7 @@ export const prodiInfo = {
   mitraDUDI: '120+',
   pklDurasi: '6 Bulan Magang Industri',
   sertifikasiResmi: 'SKPI (BNSP & Internasional)',
-  budayaProdi: 'ADIBS BerAKSI',
+  budayaProdi: 'ADBIS BerAKSI',
   gambaranUmum:
     'Program Studi D3 Administrasi Bisnis merupakan salah satu program studi di bawah Jurusan Administrasi Niaga, Politeknik Negeri Malang. Program studi ini berfokus pada pendidikan vokasi di bidang administrasi bisnis dan perkantoran dengan mengembangkan kompetensi profesional yang sesuai dengan kebutuhan dunia kerja, industri, pemerintahan, serta perkembangan bisnis nasional maupun global. Pembelajaran membekali mahasiswa dengan kemampuan administrasi, manajemen perkantoran, pengelolaan bisnis, kewirausahaan, teknologi informasi, serta komunikasi bisnis.',
   visiLembaga:
@@ -653,7 +653,7 @@ export const dataAlumni = [
     jabatan: 'Admin Penjualan & Digital Operations',
     sektor: 'Ritel & BUMN',
     testimoni:
-      'Karakter ADIBS BerAKSI — adaptif, kreatif, komunikatif, sportif, dan inovatif — terus saya bawa saat mengelola sistem operasional penjualan berbasis teknologi informasi.',
+      'Karakter ADBIS BerAKSI — adaptif, kreatif, komunikatif, sportif, dan inovatif — terus saya bawa saat mengelola sistem operasional penjualan berbasis teknologi informasi.',
     kota: 'Jakarta',
   },
 ];
@@ -666,8 +666,9 @@ export const dataPrestasi = [
     tahun: 2026,
     kategori: 'Infrastruktur, Industri, Bisnis & Akuntansi Bisnis',
     delegasi: ['Delegasi Mahasiswa D-III Administrasi Bisnis Polinema'],
-    penyelenggara: 'Konsorsium Internasional Pendidikan Vokasi',
+    penyelenggara: 'Politeknik Negeri Bandung • Konsorsium Pendidikan Vokasi',
     peringkat: 'Kompetisi Internasional',
+    image: '/images/prestasi-ibac.jpeg',
     icon: '🌍',
   },
   {
@@ -679,6 +680,7 @@ export const dataPrestasi = [
     delegasi: ['Kontingen Mahasiswa D-III Administrasi Bisnis Polinema'],
     penyelenggara: 'Politeknik Negeri Banjarmasin (Banjarmasin)',
     peringkat: 'Internasional',
+    image: '/images/prestasi-olimpiade.jpeg',
     icon: '🏆',
   },
   {
@@ -690,6 +692,7 @@ export const dataPrestasi = [
     delegasi: ['Tim Mahasiswa Kewirausahaan D-III AB Polinema'],
     penyelenggara: 'Kompetisi Vokasi Administrasi Bisnis Nasional',
     peringkat: 'Unggulan Nasional',
+    image: '/images/pbl-expo.jpeg',
     icon: '💡',
   },
   {
@@ -701,6 +704,7 @@ export const dataPrestasi = [
     delegasi: ['Tim Presentasi Bisnis D-III AB Polinema'],
     penyelenggara: 'Forum Komunikasi Administrasi Bisnis Politeknik',
     peringkat: 'Unggulan Nasional',
+    image: '/images/prestasi-ibac.jpeg',
     icon: '🎤',
   },
   {
@@ -712,6 +716,7 @@ export const dataPrestasi = [
     delegasi: ['Tim Desain Web & TI D-III AB Polinema'],
     penyelenggara: 'Kompetisi Vokasi Teknologi & Bisnis Indonesia',
     peringkat: 'Unggulan Nasional',
+    image: '/images/pbl-kampus.jpeg',
     icon: '💻',
   },
   {
@@ -723,8 +728,95 @@ export const dataPrestasi = [
     delegasi: ['Tim Kesekretariatan & Event D-III AB Polinema'],
     penyelenggara: 'Kompetisi Administrasi Perkantoran Vokasi',
     peringkat: 'Unggulan Nasional',
+    image: '/images/acara-adbis.jpeg',
     icon: '📋',
   },
+];
+
+// Data Resmi Mitra Jurusan Administrasi Niaga Polinema (82 Perusahaan & Instansi)
+export const dataMitraJurusan = [
+  { id: 1, no: 1, nama: 'Angkasa Yudistira Travel', alamat: 'Ruko Gajah Mada Jl. Gajah Mada No.16D, Enggal, Kota Bandar Lampung, Lampung 35128' },
+  { id: 2, no: 2, nama: 'Bank BRI KC Malang Soekarno Hatta', alamat: 'Jl. Soekarno Hatta No.7, Jatimulyo, Kec. Lowokwaru, Kota Malang, Jawa Timur 65141' },
+  { id: 3, no: 3, nama: 'Bonanza Motor Lamongan', alamat: 'Jl. Jaksa Agung Suprapto No.57, Dapur Utara, Sidokumpul, Kec. Lamongan, Kabupaten Lamongan, Jawa Timur 62213' },
+  { id: 4, no: 4, nama: 'BPJS Ketenagakerjaan Darmo Surabaya', alamat: 'Jl. Diponegoro No.6, Darmo, Kec. Wonokromo, Surabaya, Jawa Timur 60241' },
+  { id: 5, no: 5, nama: 'BPJS Ketenagakerjaan Malang', alamat: 'Jl. Dr. Sutomo No. 1, Klojen, Kec. Klojen, Kota Malang, Jawa Timur 65111' },
+  { id: 6, no: 6, nama: 'BSI KC Lawang', alamat: 'Perumahan Lawang View, Ruko 3-4 Kavling III, Jl. Raya Lawang View, Kel. Lawang, Kec. Lawang, Kabupaten Malang, Jawa Timur' },
+  { id: 7, no: 7, nama: 'CV Aster', alamat: 'Jl. Agus Salim No.44, Sukoharjo, Kec. Klojen, Kota Malang, Jawa Timur 65119' },
+  { id: 8, no: 8, nama: 'Dinas Koperasi, Usaha Mikro, Perindustrian dan Perdagangan Kota Batu (PLUT KUMKM Kota Batu)', alamat: '' },
+  { id: 9, no: 9, nama: 'éL Hotel Kartika Wijaya Batu', alamat: 'Jl. Panglima Sudirman No.127, Pesanggrahan, Kec. Batu, Kota Batu, Jawa Timur 65313' },
+  { id: 10, no: 10, nama: 'Fairfield by Marriott Surabaya', alamat: 'Jl. Mayjen Sungkono No.178, Dukuh Kupang, Kec. Dukuhpakis, Surabaya, Jawa Timur 60225' },
+  { id: 11, no: 11, nama: 'Fakultas Kedokteran Universitas Brawijaya', alamat: '' },
+  { id: 12, no: 12, nama: 'Horison Trunojoyo Batu', alamat: 'Jl. Trunojoyo No.09, Songgokerto, Kec. Batu, Kota Batu, Jawa Timur 65312' },
+  { id: 13, no: 13, nama: 'Jawa Timur Park 3', alamat: 'Jl. Ir. Soekarno No. 144, Beji, Kec. Junrejo, Kota Batu, Jawa Timur 65236' },
+  { id: 14, no: 14, nama: 'Kantong Jamu', alamat: 'Jl. Bandara Eltari 4 VN 21, Cemorokandang, Kec. Kedungkandang, Kota Malang, Jawa Timur 65138' },
+  { id: 15, no: 15, nama: 'Kantor Wilayah Direktorat Jenderal Pajak Jawa Timur III', alamat: 'Jl. Letjend S. Parman No.100, Purwantoro, Kec. Blimbing, Kota Malang, Jawa Timur 65126' },
+  { id: 16, no: 16, nama: 'Koperasi Kredit Kosayu', alamat: 'Jl. Candi Kalasan No.3, Blimbing, Kec. Blimbing, Kota Malang, Jawa Timur 65142' },
+  { id: 17, no: 17, nama: 'Kusuma Agrowisata Resort & Convention Hotel', alamat: 'Jl. Abdul Gani Atas, Ngaglik, Kec. Batu, Kota Batu, Jawa Timur 65311' },
+  { id: 18, no: 18, nama: 'LPP Radio Republik Indonesia (RRI) Malang', alamat: 'Jl. Candi Panggung No. 58, Mojolangu, Kec. Lowokwaru, Kota Malang, Jawa Timur 65142' },
+  { id: 19, no: 19, nama: 'Mayangkara Group', alamat: 'Jl. Ciliwung No.22, Bendo, Kec. Kepanjenkidul, Kota Blitar, Jawa Timur 66116' },
+  { id: 20, no: 20, nama: 'Niki Kopitiam Restaurant Batu', alamat: 'Jl. Ir. Soekarno No.142, Ngudi, Beji, Kec. Junrejo, Kota Batu, Jawa Timur 65236' },
+  { id: 21, no: 21, nama: 'Pemerintah Kabupaten Malang (Badan Keuangan dan Aset Daerah)', alamat: 'Jl. Agus Salim No.7, Kiduldalem, Kec. Klojen, Kota Malang, Jawa Timur 65119' },
+  { id: 22, no: 22, nama: 'Pemerintah Kabupaten Malang (Dinas Pekerjaan Umum Sumber Daya Air)', alamat: 'Jl. Kawi No. 01 Kepanjen, Kec. Kepanjen, Kabupaten Malang, Jawa Timur 65163' },
+  { id: 23, no: 23, nama: 'Pertamina MOR V Jawa Timur', alamat: 'Jl. Jagir Wonokromo No.88, Jagir, Kec. Wonokromo, Surabaya, Jawa Timur 60244' },
+  { id: 24, no: 24, nama: 'Perum Bulog Kancab Madiun', alamat: 'Jl. Mayjen Panjaitan No.12, Pandean, Kec. Taman, Kota Madiun, Jawa Timur 63133' },
+  { id: 25, no: 25, nama: 'Perum Jasa Tirta I Malang', alamat: 'Jl. Surabaya No.2A, Sumbersari, Kec. Lowokwaru, Kota Malang, Jawa Timur 65145' },
+  { id: 26, no: 26, nama: 'Perumda Air Minum Tirta Buana Bojonegoro', alamat: 'Jl. Rajekwesi No.11, Klangon, Kec. Bojonegoro, Kabupaten Bojonegoro, Jawa Timur 62113' },
+  { id: 27, no: 27, nama: 'Perumda Air Minum Tugu Tirta Kota Malang', alamat: 'Jl. Terusan Danau Sentani No. 100 Malang' },
+  { id: 28, no: 28, nama: 'Perumdam Tirta Cahya Agung', alamat: 'Jl. Panglima Sudirman No.12 Tulungagung' },
+  { id: 29, no: 29, nama: 'PG Kebon Agung', alamat: '' },
+  { id: 30, no: 30, nama: 'PG Krebet Baru Bululawang', alamat: 'Jl. Raya Krebet No.10, Krebet, Kec. Bululawang, Kabupaten Malang, Jawa Timur 65172' },
+  { id: 31, no: 31, nama: 'Politeknik Negeri Malang', alamat: 'Jl. Soekarno Hatta No.9, Jatimulyo, Kec. Lowokwaru, Kota Malang, Jawa Timur 65141' },
+  { id: 32, no: 32, nama: 'PT Amerta Asa Media', alamat: 'Jl. Raya Puntir, Pokem, Martopuro, Kec. Purwosari, Kab. Pasuruan, Jawa Timur 67162' },
+  { id: 33, no: 33, nama: 'PT Angkasa Pura Indonesia (Bandara Juanda)', alamat: 'JQGQ+C72, Segoro Tambak, Segorotambak, Kec. Sedati, Kabupaten Sidoarjo, Jawa Timur 61253' },
+  { id: 34, no: 34, nama: 'PT Arbhy Delta Agro', alamat: 'Jl. Imam Bonjol Gg V Dusun Karangjati, Desa Ardimulyo, Kec. Singosari, Kab. Malang' },
+  { id: 35, no: 35, nama: 'PT Arema Aremania Bersatu Berprestasi Indonesia', alamat: 'Jl. Mayjend Panjaitan No.42, Penanggungan, Kec. Klojen, Kota Malang, Jawa Timur 65113' },
+  { id: 36, no: 36, nama: 'PT Astra Daihatsu Malang', alamat: 'Jl. A. Yani No.175, Purwodadi, Blimbing, Malang, Jawa Timur 65126' },
+  { id: 37, no: 37, nama: 'PT Astra International Tbk - Isuzu Malang', alamat: 'Jl. Sunandar Priyo Sudarmo No. 40, Blimbing, Kec. Blimbing, Kota Malang, Jawa Timur 65126' },
+  { id: 38, no: 38, nama: 'PT Astra International Tbk - TSO Malang Singosari (Auto2000)', alamat: 'Jl. Raya Randuagung, RT.07/RW.07, Sengkrajan, Randuagung, Kec. Singosari, Kabupaten Malang, Jawa Timur 65153' },
+  { id: 39, no: 39, nama: 'PT Astra International Tbk - TSO Malang Sukun', alamat: 'Jl. S. Supriadi No.35, Sukun, Kec. Sukun, Kota Malang, Jawa Timur 65147' },
+  { id: 40, no: 40, nama: 'PT Astra International Tbk - TSO Malang Sutoyo (Auto2000)', alamat: 'Jl. Letjen Sutoyo No.25, Lowokwaru, Kota Malang, Jawa Timur 65141' },
+  { id: 41, no: 41, nama: 'PT Bank Banten KC Malang', alamat: 'Jl. Letjen Sutoyo No.108, Bunulrejo, Kec. Blimbing, Kota Malang, Jawa Timur 65141' },
+  { id: 42, no: 42, nama: 'PT Bank Rakyat Indonesia KC Probolinggo', alamat: 'Jl. Suroyo No.30, Tisnonegaran, Kec. Kanigaran, Kota Probolinggo, Jawa Timur 68311' },
+  { id: 43, no: 43, nama: 'PT Bank Tabungan Negara (Persero) Tbk KC Malang', alamat: 'Jl. Ade Irma Suryani No.2, RW.4, Kauman, Kec. Klojen, Kota Malang, Jawa Timur 65117' },
+  { id: 44, no: 44, nama: 'PT Bukit Asam Tbk Unit Pelabuhan Tarahan', alamat: 'Jl. Soekarno Hatta KM. 15, Tarahan, Srengsem, Kec. Panjang, Kota Bandar Lampung, Lampung' },
+  { id: 45, no: 45, nama: 'PT Citra Prestasi Gemilang', alamat: 'Jl. Ikan Layur I No.12, Tunjungsekar, Kec. Lowokwaru, Kota Malang, Jawa Timur 65142' },
+  { id: 46, no: 46, nama: 'PT Dua Kelinci Pati', alamat: 'Jl. Raya Kudus - Pati Km 6, RW.3, Lumpur, Bumirejo, Kec. Margorejo, Kabupaten Pati, Jawa Tengah 59163' },
+  { id: 47, no: 47, nama: 'PT Girimulya Alam Indah', alamat: '' },
+  { id: 48, no: 48, nama: 'PT Hon Chuan Indonesia', alamat: 'Kawasan Ngoro Industrial Park (NIP) Blok F2-1, Desa Lolawang, Kec. Ngoro, Kab. Mojokerto' },
+  { id: 49, no: 49, nama: 'PT Industri Kereta Api (Persero) - INKA', alamat: 'Jl. Yos Sudarso No. 71, Madiun Lor, Kec. Manguharjo, Kota Madiun, Jawa Timur 63122' },
+  { id: 50, no: 50, nama: 'PT Irfai Berkah Sejahtera', alamat: 'Jl. Dr. Sutomo No. 15 Pelem, Pare, Kediri' },
+  { id: 51, no: 51, nama: 'PT ISS (International Service System) Indonesia', alamat: 'Jl. Raya Surabaya - Malang, Km. 51,4, Ngadimulyo, Kec. Sukorejo, Pasuruan, Jawa Timur 67161' },
+  { id: 52, no: 52, nama: 'PT Jantra Grupo Indonesia Tbk - JKK Malang', alamat: 'Jl. Ki Ageng Gribig No.36-39, Lesanpuro, Kec. Kedungkandang, Kota Malang, Jawa Timur 65138' },
+  { id: 53, no: 53, nama: 'PT Jasa Marga Pandaan Malang', alamat: 'Jl. Raya Karanglo, Karanglo, Banjararum, Singosari, Malang, Jawa Timur 65153' },
+  { id: 54, no: 54, nama: 'PT Kampung Coklat', alamat: 'Jl. Banteng Blorok No.18, Plosorejo, Kec. Kademangan, Kabupaten Blitar' },
+  { id: 55, no: 55, nama: 'PT Kartika Sari Mulia - Toyota', alamat: 'Jl. Puncak Borobudur No.1, Mojolangu, Kec. Lowokwaru, Kota Malang, Jawa Timur 65142' },
+  { id: 56, no: 56, nama: 'PT Lippo Karawaci Tbk (Lippo Plaza Batu)', alamat: 'Jl. Diponegoro No.1, Sisir, Kec. Batu, Kota Batu, Jawa Timur 65314' },
+  { id: 57, no: 57, nama: 'PT Mitsubishi Sun Star Malang', alamat: 'Jl. Letjend S. Parman No.53-55, Purwantoro, Kec. Blimbing, Kota Malang, Jawa Timur 65122' },
+  { id: 58, no: 58, nama: 'PT Otsuka Indonesia', alamat: 'Jl. Sumber Waras No.25, Karang Sono, Kalirejo, Kec. Lawang, Kabupaten Malang, Jawa Timur 65216' },
+  { id: 59, no: 59, nama: 'PT Pegadaian CP Blimbing', alamat: 'Jl. Borobudur No. 10, Blimbing, Mojolangu, Lowokwaru, Kota Malang, Jawa Timur 65128' },
+  { id: 60, no: 60, nama: 'PT Pelindo Terminal Petikemas Surabaya', alamat: 'Jl. Tanjung Mutiara 1, Surabaya, Jawa Timur 60177' },
+  { id: 61, no: 61, nama: 'PT Permodalan Nasional Madani Cabang Malang', alamat: 'Jl. Dewandaru No.88, Jatimulyo, Kec. Lowokwaru, Kota Malang, Jawa Timur 65141' },
+  { id: 62, no: 62, nama: 'PT Petro Oxo Nusantara Gresik', alamat: 'Jl. Gubernur Suryo No.134, Lumpur, Tlogopojok, Kec. Gresik, Kabupaten Gresik, Jawa Timur 61118' },
+  { id: 63, no: 63, nama: 'PT Pindad (Persero)', alamat: 'Jl. Jend. Panglima Sudirman No. 1, Turen, Malang, Jawa Timur 65175' },
+  { id: 64, no: 64, nama: 'PT PLN (Persero) UID Jatim UP3 Malang ULP Blimbing', alamat: 'Jl. Raya Wendit, Krajan, Mangliawan, Kec. Pakis, Kabupaten Malang, Jawa Timur 65154' },
+  { id: 65, no: 65, nama: 'PT PLN (Persero) UID Jatim UP3 Malang ULP Lawang', alamat: 'Jl. Pungkur Agro No. 12 Lawang, Malang' },
+  { id: 66, no: 66, nama: 'PT PLN (Persero) ULP Dinoyo Malang', alamat: 'Jl. Pandan No.15, Gading Kasri, Kec. Klojen, Kota Malang, Jawa Timur 65115' },
+  { id: 67, no: 67, nama: 'PT PLN (Persero) ULP Kraksaan', alamat: 'Jl. Rengganis No. 99, Patokan, Kec. Kraksaan, Kab. Probolinggo, Jawa Timur 67282' },
+  { id: 68, no: 68, nama: 'PT PLN (Persero) ULP Sumberpucung', alamat: 'Jl. Jenderal Ahmad Yani No.99, Bandung, Karangkates, Kec. Sumberpucung, Kabupaten Malang, Jawa Timur 65165' },
+  { id: 69, no: 69, nama: 'PT PLN (Persero) UP3 Banyuwangi', alamat: 'Jl. Nusantara No.1, Banyuwangi, Jawa Timur 68412' },
+  { id: 70, no: 70, nama: 'PT PLN (Persero) UP3 Kediri', alamat: 'Jl. Basuki Rahmat No. 1, Pocanan, Kec. Kota, Kota Kediri, Jawa Timur 64129' },
+  { id: 71, no: 71, nama: 'PT PLN (Persero) UP3 Malang', alamat: 'Jl. Jenderal Basuki Rahmat No.100, Klojen, Kec. Klojen, Kota Malang, Jawa Timur 65119' },
+  { id: 72, no: 72, nama: 'PT PLN ULP Kebonagung Malang', alamat: 'Jl. Satsui Tubun No.28, Gadang, Kec. Sukun, Kota Malang' },
+  { id: 73, no: 73, nama: 'PT Pos Indonesia (Persero) Malang', alamat: 'Jl. Merdeka Selatan No. 5, Kauman, Kec. Klojen, Kota Malang 65119' },
+  { id: 74, no: 74, nama: 'PT Pos Indonesia (Persero) Tuban', alamat: '' },
+  { id: 75, no: 75, nama: 'PT PP Properti Tbk Begawan Apartment', alamat: 'Jl. Raya Tlogomas No.1-3, Tlogomas, Kec. Lowokwaru, Kota Malang, Jawa Timur 65144' },
+  { id: 76, no: 76, nama: 'PT Prasad Seeds Indonesia', alamat: 'Jl. Kraton Industri Raya No.15, Curah Dukuh Barat, PIER, Kec. Kraton, Pasuruan, Jawa Timur 67151' },
+  { id: 77, no: 77, nama: 'PT Semen Gresik Pabrik Rembang', alamat: 'Desa Kajar, Kecamatan Gunem, Kabupaten Rembang, Jawa Tengah 59263' },
+  { id: 78, no: 78, nama: 'PT Semen Indonesia Logistik', alamat: 'Jl. Veteran No.129, Kb. Dalem, Sidomulyo, Kec. Kebomas, Kabupaten Gresik, Jawa Timur 61122' },
+  { id: 79, no: 79, nama: 'PT Yudhistira Perkasa Abadi', alamat: 'Jl. Cisadane No. 37, RT13/RW06, Darmo, Kec. Wonokromo, Surabaya, Jawa Timur' },
+  { id: 80, no: 80, nama: 'Rumah BUMN Sidoarjo', alamat: 'Jl. Jaksa Agung Suprapto No.5, Rw1, Sidokumpul, Kec. Sidoarjo, Kabupaten Sidoarjo, Jawa Timur 61212' },
+  { id: 81, no: 81, nama: 'Rumah Sakit Aisyiyah Bojonegoro', alamat: 'Jl. Hasyim Asyari No.17, Kauman, Kec. Bojonegoro, Kabupaten Bojonegoro, Jawa Timur 62113' },
+  { id: 82, no: 82, nama: 'The Shalimar Boutique Hotel', alamat: 'Jl. Cerme No. 16, Oro-oro Dowo, Kec. Klojen, Kota Malang, Jawa Timur 65112' },
 ];
 
 export const dataGaleri = [
@@ -797,7 +889,7 @@ export const beritaUtama = {
   tanggal: '6 Mei 2025',
   penulis: 'Tim Humas Prodi D-III AB – Jurusan Administrasi Niaga',
   ringkasanEksekutif:
-    'Program Studi D-III Administrasi Bisnis, Jurusan Administrasi Niaga, Politeknik Negeri Malang resmi meraih status Akreditasi "Baik Sekali" dari LAMEMBA berdasarkan Keputusan Nomor 2264/DE/A.5/AR.10/V/2025 untuk masa berlaku 6 Mei 2025 sampai dengan 6 Mei 2030. Capaian ini selaras dengan implementasi Kurikulum Tahun 2026 berbasis Outcome-Based Education (OBE) dan Outcome-Based Assessment (OBA) serta penguatan karakter ADIBS BerAKSI.',
+    'Program Studi D-III Administrasi Bisnis, Jurusan Administrasi Niaga, Politeknik Negeri Malang resmi meraih status Akreditasi "Baik Sekali" dari LAMEMBA berdasarkan Keputusan Nomor 2264/DE/A.5/AR.10/V/2025 untuk masa berlaku 6 Mei 2025 sampai dengan 6 Mei 2030. Capaian ini selaras dengan implementasi Kurikulum Tahun 2026 berbasis Outcome-Based Education (OBE) dan Outcome-Based Assessment (OBA) serta penguatan karakter ADBIS BerAKSI.',
   poinCapaian: [
     'Memperoleh Akreditasi Baik Sekali dari LAMEMBA sesuai SK Nomor 2264/DE/A.5/AR.10/V/2025 (berlaku 6 Mei 2025 – 6 Mei 2030).',
     'Penerapan Kurikulum Tahun 2026 berbasis Outcome-Based Education (OBE) dan Outcome-Based Assessment (OBA) dengan 7 Capaian Pembelajaran Lulusan (CPL).',
@@ -820,9 +912,9 @@ FASILITAS LENGKAP & PROJECT BASED LEARNING (PBL)
 
 Pembelajaran praktik didukung oleh tujuh fasilitas utama yaitu Laboratorium Komputer, Laboratorium Keyboarding Skill, Laboratorium Business Typing, Laboratorium Pemasaran, Laboratorium Bahasa, Laboratorium Kearsipan, serta Perpustakaan. Mahasiswa juga dilatih langsung melalui Project Based Learning seperti PBL Business Exhibition, Table Manner, PEL Expo Polinema, dan AdBis On Show, serta dibekali Surat Keterangan Pendamping Ijazah (SKPI) bersertifikasi BNSP maupun internasional.
 
-BUDAYA ADIBS BerAKSI & PRESTASI KOMPETISI
+BUDAYA ADBIS BerAKSI & PRESTASI KOMPETISI
 
-Pembentukan karakter mahasiswa berlandaskan budaya ADIBS BerAKSI (Adaptif, Kreatif, Komunikatif, Spirit & Sportif, Inisiatif & Inovatif). Dengan dukungan 30 dosen kompeten dari Jurusan Administrasi Niaga, mahasiswa terus didorong berprestasi di ajang Business Plan, Presentation, Web Design, dan Meeting Plan, termasuk keikutsertaan pada Business Administration Competition di Banjarmasin (15–18 Oktober 2024) serta International Business Administration Competition (IBAC) 2026.`,
+Pembentukan karakter mahasiswa berlandaskan budaya ADBIS BerAKSI (Adaptif, Kreatif, Komunikatif, Spirit & Sportif, Inisiatif & Inovatif). Dengan dukungan 30 dosen kompeten dari Jurusan Administrasi Niaga, mahasiswa terus didorong berprestasi di ajang Business Plan, Presentation, Web Design, dan Meeting Plan, termasuk keikutsertaan pada Business Administration Competition di Banjarmasin (15–18 Oktober 2024) serta International Business Administration Competition (IBAC) 2026.`,
 };
 
 export const pollOptions = [

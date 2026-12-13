@@ -17,12 +17,18 @@ import {
   Search,
   Sparkles,
   GraduationCap,
+  Building2,
 } from 'lucide-react';
 import NavbarDropdown from './navbar/NavbarDropdown';
 import MobileAccordionGroup from './navbar/MobileAccordionGroup';
 import NavbarSearchModal from './navbar/NavbarSearchModal';
 
 const PROFIL_ITEMS = [
+  {
+    id: 'tentang-kami',
+    label: 'Mengenal Administrasi Bisnis',
+    icon: Sparkles,
+  },
   {
     id: 'profil-visi-misi',
     label: 'Visi, Misi & Budaya',
@@ -54,6 +60,11 @@ const AKADEMIK_ITEMS = [
     icon: Users,
   },
   {
+    id: 'informasi-akademik',
+    label: 'Informasi Akademik',
+    icon: Layers,
+  },
+  {
     id: 'alumni',
     label: 'Direktori Alumni',
     icon: GraduationCap,
@@ -64,9 +75,16 @@ const AKADEMIK_ITEMS = [
     icon: Award,
   },
   {
+    id: 'mitra-page',
+    href: '/mitra',
+    matchIds: ['mitra', 'mitra-page'],
+    label: 'Mitra Jurusan (82)',
+    icon: Building2,
+  },
+  {
     id: 'kurikulum-obe',
     label: 'Kurikulum & CPL',
-    icon: Layers,
+    icon: BookOpen,
   },
 ];
 
@@ -208,7 +226,7 @@ export default function Navbar({ activeSection, onNavigate }) {
       <div className="bg-[#211832] text-white text-xs py-2 px-4 sm:px-8 border-b border-[#302044]">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-1.5 sm:gap-4">
           <div className="flex items-center gap-2 tracking-wide font-medium">
-            <span className="inline-flex items-center gap-1.5 bg-[#F4B400] text-[#211832] font-extrabold px-2.5 py-0.5 rounded-full text-[10px] tracking-wider uppercase">
+            <span className="inline-flex items-center gap-1.5 bg-[#E5A900] text-[#211832] font-bold px-2.5 py-0.5 rounded-full text-[10px] tracking-wider uppercase">
               <Award className="w-3 h-3" aria-hidden="true" /> AKREDITASI BAIK SEKALI
             </span>
             <span className="hidden md:inline text-purple-200/50">•</span>
@@ -219,24 +237,24 @@ export default function Navbar({ activeSection, onNavigate }) {
           <div className="flex items-center gap-2.5 text-purple-200/85 text-[11px] font-medium tracking-wide">
             <span>JURUSAN ADMINISTRASI NIAGA</span>
             <span className="text-purple-200/40">•</span>
-            <span className="text-[#F4B400] font-semibold">POLITEKNIK NEGERI MALANG</span>
+            <span className="text-[#E5A900] font-semibold">POLITEKNIK NEGERI MALANG</span>
           </div>
         </div>
       </div>
 
-      {/* Floating Sticky Navbar Wrapper */}
+      {/* Modern White Sticky University Navbar */}
       <header
         ref={navContainerRef}
-        className="sticky top-3 z-50 px-3 sm:px-6 lg:px-8 pt-3"
+        className={`sticky top-0 z-50 border-b transition-all duration-[250ms] ease-out ${
+          scrolled
+            ? 'bg-white/95 backdrop-blur-md border-[#E6DDF0] shadow-[0_10px_30px_-10px_rgba(33,24,50,0.14)]'
+            : 'bg-white border-[#E6DDF0]/85 shadow-[0_4px_20px_-8px_rgba(33,24,50,0.08)]'
+        }`}
       >
-        <div className="max-w-7xl mx-auto relative">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <nav
             aria-label="Navigasi utama Program Studi D-III Administrasi Bisnis"
-            className={`rounded-[18px] sm:rounded-[20px] px-4 sm:px-6 lg:px-7 h-[74px] sm:h-[78px] flex items-center justify-between gap-3 border transition-all duration-[250ms] ease-out ${
-              scrolled
-                ? 'bg-white/88 backdrop-blur-md border-[#E6DDF0] shadow-[0_14px_38px_-10px_rgba(75,46,131,0.20)]'
-                : 'bg-white border-[#E6DDF0]/90 shadow-[0_10px_30px_-10px_rgba(75,46,131,0.12)]'
-            }`}
+            className="h-[72px] sm:h-[76px] flex items-center justify-between gap-3"
           >
             {/* Logo + Nama Program Studi (Kiri) */}
             <a

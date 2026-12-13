@@ -1,207 +1,154 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
   Award,
   ArrowRight,
-  Newspaper,
-  CheckCircle2,
-  Clock,
-  Briefcase,
   Building2,
-  GraduationCap,
-  ShieldCheck,
+  Users,
+  BookOpen,
+  Newspaper,
+  ChevronRight,
 } from 'lucide-react';
 import { prodiInfo } from '../data/prodiData';
 
-export default function HeroSection({ onNavigate, onOpenBeritaModal }) {
-  const [imgError, setImgError] = useState(false);
-
-  const metrics = [
+export default function HeroSection({ onNavigate }) {
+  const quickAccessItems = [
     {
-      icon: Award,
-      value: prodiInfo.akreditasi,
-      label: 'Akreditasi LAMEMBA',
-      detail: `${prodiInfo.skAkreditasi} (${prodiInfo.masaBerlakuAkreditasi})`,
-      iconStyle: 'bg-[#F7F3FC] text-[#7543A0] group-hover:bg-[#7543A0] group-hover:text-white',
-    },
-    {
-      icon: Clock,
-      value: prodiInfo.masaStudi,
-      label: 'Masa Studi Vokasi',
-      detail: `${prodiInfo.kkni} • Gelar A.Md.A.B.`,
-      iconStyle: 'bg-amber-50 text-[#D97706] group-hover:bg-[#FFC94A] group-hover:text-[#211832]',
-    },
-    {
-      icon: Briefcase,
-      value: prodiInfo.keterserapanKerja,
-      label: 'Keterserapan Lulusan',
-      detail: 'Siap kerja di sektor Jasa, BUMN & Industri',
-      iconStyle: 'bg-emerald-50 text-emerald-700 group-hover:bg-emerald-600 group-hover:text-white',
-    },
-    {
+      id: 'tentang-kami',
+      title: 'Profil Program Studi',
+      desc: 'Visi keilmuan, akreditasi Baik Sekali LAMEMBA & profil lulusan KKNI Level 5.',
       icon: Building2,
-      value: prodiInfo.mitraDUDI,
-      label: 'Mitra Industri & DUDI',
-      detail: 'Jejaring magang industri & rekrutmen nasional',
-      iconStyle: 'bg-purple-50 text-[#43295F] group-hover:bg-[#43295F] group-hover:text-white',
+      accent: 'text-[#4B2E83] bg-[#F3EEFA] group-hover:bg-[#4B2E83] group-hover:text-white',
+    },
+    {
+      id: 'dosen-page',
+      title: 'Direktori Dosen',
+      desc: 'Daftar resmi 30 dosen Program Studi D-III Administrasi Bisnis Polinema.',
+      icon: Users,
+      accent: 'text-[#B58100] bg-[#FFF8E5] group-hover:bg-[#E5A900] group-hover:text-[#211832]',
+    },
+    {
+      id: 'kurikulum-obe',
+      title: 'Akademik',
+      desc: 'Kurikulum OBE & OBA 2026, porsi vokasi 60% praktik, dan sertifikasi SKPI.',
+      icon: BookOpen,
+      accent: 'text-[#4B2E83] bg-[#F3EEFA] group-hover:bg-[#4B2E83] group-hover:text-white',
+    },
+    {
+      id: 'informasi-akademik',
+      title: 'Berita & Informasi',
+      desc: 'Pengumuman resmi akreditasi, kegiatan PBL, dan agenda kompetisi kampus.',
+      icon: Newspaper,
+      accent: 'text-[#B58100] bg-[#FFF8E5] group-hover:bg-[#E5A900] group-hover:text-[#211832]',
     },
   ];
 
   return (
-    <section id="beranda" className="pt-8 pb-14 sm:pt-10 sm:pb-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-10">
-        {/* Hero Container Two-Column */}
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#7543A0] via-[#43295F] to-[#211832] text-white p-7 sm:p-11 lg:p-14 shadow-2xl border border-purple-700/30">
-          {/* Subtle Ambient Glows */}
-          <div className="absolute -right-24 -bottom-24 w-96 h-96 bg-purple-400/15 rounded-full blur-3xl pointer-events-none" aria-hidden="true" />
-          <div className="absolute -left-24 -top-24 w-80 h-80 bg-[#FFC94A]/15 rounded-full blur-3xl pointer-events-none" aria-hidden="true" />
+    <section id="beranda" className="relative pb-10 sm:pb-14">
+      {/* Full-bleed Campus Hero Banner (Kingston University inspired) */}
+      <div
+        className="relative min-h-[540px] sm:min-h-[580px] lg:min-h-[620px] flex items-center overflow-hidden bg-[#211832]"
+        style={{
+          backgroundImage: "url('/images/campus.png')",
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      >
+        {/* Left-focused dark gradient scrim for strong text contrast */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              'linear-gradient(96deg, rgba(24, 15, 42, 0.92) 0%, rgba(41, 24, 72, 0.80) 42%, rgba(33, 24, 50, 0.42) 72%, rgba(33, 24, 50, 0.16) 100%)',
+          }}
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#19102B]/70 to-transparent pointer-events-none"
+          aria-hidden="true"
+        />
 
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Kolom Kiri: Headline, 60/40 Praktik-Teori, Deskripsi, CTA */}
-            <div className="lg:col-span-7 space-y-6">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <span className="inline-flex items-center gap-2 bg-[#FFC94A] text-[#211832] text-xs font-extrabold uppercase tracking-wider px-3.5 py-1.5 rounded-full shadow-md">
-                  <Award className="w-4 h-4" />
-                  Terakreditasi {prodiInfo.akreditasi} • {prodiInfo.lembagaAkreditasi}
-                </span>
-                <span className="inline-flex items-center gap-1.5 bg-white/10 border border-white/20 text-purple-100 text-xs font-semibold px-3 py-1.5 rounded-full">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#FFC94A]" />
-                  {prodiInfo.kkni} • {prodiInfo.budayaProdi}
-                </span>
-              </div>
-
-              <div className="space-y-2">
-                <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-[#FFC94A]">
-                  {prodiInfo.jurusan} • {prodiInfo.kampus}
-                </p>
-                <h1 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-extrabold tracking-tight leading-[1.15] text-white">
-                  Program Studi <br className="hidden sm:inline" />
-                  <span className="text-[#FFC94A]">{prodiInfo.nama}</span>
-                </h1>
-              </div>
-
-              <p className="text-sm sm:text-base text-purple-100/90 leading-relaxed max-w-2xl">
-                Pendidikan vokasi terapan dengan komposisi pembelajaran{' '}
-                <strong className="text-white">60% Praktik &amp; 40% Teori</strong> yang dirancang sesuai kebutuhan dunia usaha, industri, pemerintahan, dan bisnis global. Menggunakan{' '}
-                <strong className="text-white">{prodiInfo.kurikulum}</strong> untuk mencetak lulusan bergelar{' '}
-                <strong className="text-[#FFC94A]">{prodiInfo.gelar}</strong> yang profesional, adaptif, dan berjiwa wirausaha.
-              </p>
-
-              {/* Highlight Pill Strip: 60% Praktik / 40% Teori + Sertifikasi */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-                <div className="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl px-4 py-3">
-                  <div className="text-[11px] text-purple-200 uppercase tracking-wider font-semibold">Komposisi Vokasi</div>
-                  <div className="text-sm font-extrabold text-[#FFC94A] mt-0.5">60% Praktik • 40% Teori</div>
-                </div>
-                <div className="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl px-4 py-3">
-                  <div className="text-[11px] text-purple-200 uppercase tracking-wider font-semibold">Pengalaman Industri</div>
-                  <div className="text-sm font-extrabold text-white mt-0.5">Magang &amp; PBL Terpadu</div>
-                </div>
-                <div className="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl px-4 py-3">
-                  <div className="text-[11px] text-purple-200 uppercase tracking-wider font-semibold">Sertifikasi Lulusan</div>
-                  <div className="text-sm font-extrabold text-white mt-0.5">{prodiInfo.sertifikasiResmi}</div>
-                </div>
-              </div>
-
-              {/* CTA Buttons */}
-              <div className="flex flex-wrap items-center gap-3.5 pt-2">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('profil-kurikulum')}
-                  className="bg-gradient-to-r from-[#FFC94A] to-[#D97706] hover:from-[#FFD875] hover:to-[#FFC94A] text-[#211832] font-extrabold text-sm px-6 py-3.5 rounded-2xl shadow-lg transition-all hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-[#FFD875]"
-                >
-                  Jelajahi Profil &amp; Kurikulum
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={onOpenBeritaModal}
-                  className="bg-white/10 hover:bg-white/20 text-white font-semibold text-sm px-5 py-3.5 rounded-2xl backdrop-blur-sm border border-white/25 transition-all flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-white/40"
-                >
-                  <Newspaper className="w-4 h-4 text-[#FFC94A]" />
-                  Baca Rilis Akreditasi
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('dosen-page')}
-                  className="text-purple-100 hover:text-[#FFC94A] font-semibold text-sm px-3 py-2 transition-colors underline underline-offset-4 cursor-pointer"
-                >
-                  Lihat 30 Dosen
-                </button>
-              </div>
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-24 sm:pt-16 sm:pb-28">
+          <div className="max-w-2xl space-y-6">
+            {/* Academic Identity Badge */}
+            <div className="inline-flex flex-wrap items-center gap-2 bg-white/12 backdrop-blur-md border border-white/20 rounded-full px-4 py-1.5 text-xs text-white">
+              <Award className="w-3.5 h-3.5 text-[#E5A900] shrink-0" aria-hidden="true" />
+              <span className="font-medium tracking-wide">
+                {prodiInfo.nama} • {prodiInfo.kampus}
+              </span>
+              <span className="text-white/40 hidden sm:inline">•</span>
+              <span className="text-[#E5A900] font-semibold hidden sm:inline">
+                Akreditasi {prodiInfo.akreditasi}
+              </span>
             </div>
 
-            {/* Kolom Kanan: Foto Aktivitas Mahasiswa / Kampus + Overlay Info */}
-            <div className="lg:col-span-5 space-y-4">
-              <div className="relative rounded-3xl overflow-hidden border border-white/20 shadow-2xl bg-[#302044]">
-                {!imgError ? (
-                  <img
-                    src="/images/hero-campus.jpg"
-                    alt="Aktivitas praktikum dan kolaborasi mahasiswa Program Studi D-III Administrasi Bisnis Polinema"
-                    className="w-full h-72 sm:h-80 lg:h-[22rem] object-cover"
-                    onError={() => setImgError(true)}
-                  />
-                ) : (
-                  <div className="w-full h-72 sm:h-80 lg:h-[22rem] bg-gradient-to-br from-[#7543A0] via-[#43295F] to-[#211832] p-8 flex flex-col justify-center items-center text-center space-y-3">
-                    <div className="w-16 h-16 rounded-2xl bg-[#FFC94A]/20 border border-[#FFC94A]/40 flex items-center justify-center">
-                      <GraduationCap className="w-9 h-9 text-[#FFC94A]" />
-                    </div>
-                    <p className="font-bold text-base text-white">Pendidikan Vokasi D-III Administrasi Bisnis</p>
-                    <p className="text-xs text-purple-200 max-w-xs">
-                      7 Fasilitas Laboratorium Terpadu &amp; Project Based Learning di Politeknik Negeri Malang
-                    </p>
-                  </div>
-                )}
+            {/* Hero Headline */}
+            <h1 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold text-white tracking-tight leading-[1.12] drop-shadow-sm">
+              Membangun Profesional Bisnis Masa Depan
+            </h1>
 
-                <div className="absolute inset-0 bg-gradient-to-t from-[#211832] via-[#211832]/30 to-transparent pointer-events-none" />
+            {/* Hero Description */}
+            <p className="text-sm sm:text-base lg:text-[17px] text-purple-100/95 leading-relaxed max-w-xl font-normal">
+              Program Studi D-III Administrasi Bisnis Politeknik Negeri Malang berkomitmen menghasilkan lulusan profesional, kompeten, dan adaptif terhadap perkembangan dunia bisnis.
+            </p>
 
-                {/* Floating Credential Card */}
-                <div className="absolute bottom-4 left-4 right-4 bg-[#211832]/90 backdrop-blur-md rounded-2xl p-4 border border-white/15 space-y-2.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#FFC94A]">
-                      Identitas Resmi Prodi
-                    </span>
-                    <span className="text-[10px] font-bold bg-[#FFC94A]/20 text-[#FFC94A] px-2.5 py-0.5 rounded-full border border-[#FFC94A]/30">
-                      6 Mei 2025 – 6 Mei 2030
-                    </span>
-                  </div>
-                  <div className="grid grid-cols-2 gap-3 text-xs">
-                    <div>
-                      <span className="text-purple-300 text-[11px] block">Gelar Lulusan</span>
-                      <span className="font-bold text-white">{prodiInfo.gelar}</span>
-                    </div>
-                    <div>
-                      <span className="text-purple-300 text-[11px] block">SK Akreditasi</span>
-                      <span className="font-bold text-white">{prodiInfo.skAkreditasi}</span>
-                    </div>
-                  </div>
-                  <div className="pt-2 border-t border-white/10 flex items-center gap-2 text-[11px] text-purple-100">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#FFC94A] shrink-0" />
-                    <span>Kurikulum OBE &amp; OBA 2026 • SKPI BNSP &amp; Internasional</span>
-                  </div>
-                </div>
-              </div>
+            {/* Primary & Secondary CTAs */}
+            <div className="flex flex-wrap items-center gap-3.5 pt-2">
+              <button
+                type="button"
+                onClick={() => onNavigate('profil-kurikulum')}
+                className="cursor-pointer inline-flex items-center gap-2.5 bg-[#4B2E83] hover:bg-[#3A2268] text-white font-semibold text-sm px-6 py-3.5 rounded-[12px] shadow-[0_12px_28px_-8px_rgba(24,15,42,0.55)] border border-white/15 transition-all duration-[250ms] hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E5A900]"
+              >
+                <span>Jelajahi Program Studi</span>
+                <ArrowRight className="w-4 h-4 text-[#E5A900]" aria-hidden="true" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => onNavigate('tentang-kami')}
+                className="cursor-pointer inline-flex items-center gap-2 bg-white/95 hover:bg-white text-[#211832] font-semibold text-sm px-6 py-3.5 rounded-[12px] shadow-md transition-all duration-[250ms] hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E5A900]"
+              >
+                <span>Tentang Kami</span>
+              </button>
             </div>
           </div>
         </div>
+      </div>
 
-        {/* 4 Kartu Metrik Utama (Akreditasi, Masa Studi, Keterserapan, Mitra Industri) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-          {metrics.map((metric) => {
-            const Icon = metric.icon;
+      {/* Overlapping Quick Access 4 Cards */}
+      <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-12 sm:-mt-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          {quickAccessItems.map((item) => {
+            const Icon = item.icon;
             return (
-              <div
-                key={metric.label}
-                className="bg-white p-6 rounded-2xl border border-[#E6DDF0] shadow-sm hover:shadow-md hover:border-[#7543A0]/50 transition-all group"
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => onNavigate(item.id)}
+                className="group text-left bg-white rounded-[14px] p-5 sm:p-6 border border-[#E6DDF0] shadow-[0_14px_34px_-12px_rgba(33,24,50,0.16)] hover:shadow-[0_20px_42px_-12px_rgba(75,46,131,0.22)] hover:-translate-y-1 hover:border-[#4B2E83]/45 transition-all duration-[250ms] flex flex-col justify-between gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4B2E83]"
               >
-                <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-4 transition-colors ${metric.iconStyle}`}>
-                  <Icon className="w-6 h-6" />
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-3">
+                    <div
+                      className={`w-11 h-11 rounded-[12px] flex items-center justify-center transition-colors duration-[250ms] ${item.accent}`}
+                    >
+                      <Icon className="w-5 h-5" aria-hidden="true" />
+                    </div>
+                    <ChevronRight
+                      className="w-4 h-4 text-[#6D5B82] group-hover:text-[#4B2E83] group-hover:translate-x-0.5 transition-all duration-[250ms]"
+                      aria-hidden="true"
+                    />
+                  </div>
+
+                  <div>
+                    <h2 className="font-bold text-[15px] text-[#211832] group-hover:text-[#4B2E83] transition-colors">
+                      {item.title}
+                    </h2>
+                    <p className="text-xs text-[#6D5B82] leading-relaxed mt-1.5">
+                      {item.desc}
+                    </p>
+                  </div>
                 </div>
-                <div className="text-2xl sm:text-[1.7rem] font-extrabold text-[#211832] tracking-tight leading-snug">
-                  {metric.value}
-                </div>
-                <p className="text-xs font-bold text-[#302044] mt-1">{metric.label}</p>
-                <p className="text-[11px] text-[#6D5B82] mt-1.5 leading-relaxed">{metric.detail}</p>
-              </div>
+              </button>
             );
           })}
         </div>

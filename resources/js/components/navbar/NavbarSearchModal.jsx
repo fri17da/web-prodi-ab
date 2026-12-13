@@ -1,8 +1,9 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
-import { Search, ArrowRight, Users, GraduationCap, Award, BookOpen, Monitor, Newspaper, Image as ImageIcon } from 'lucide-react';
+import { Search, ArrowRight, Users, GraduationCap, Award, BookOpen, Monitor, Newspaper, Image as ImageIcon, Building2 } from 'lucide-react';
 import Modal from '../ui/Modal';
 import {
   dataDosen,
+  dataMitraJurusan,
   dataAlumni,
   dataPrestasi,
   kurikulum2026,
@@ -35,6 +36,18 @@ export default function NavbarSearchModal({ isOpen, onClose, onNavigate }) {
         title: d.nama,
         subtitle: `No. ${d.no} • NIP/NIK: ${d.nipNik} • NIDN: ${d.nidn}`,
         icon: Users,
+      });
+    });
+
+    dataMitraJurusan.forEach((m) => {
+      items.push({
+        id: `mitra-${m.id}`,
+        sectionId: 'mitra-page',
+        query: m.nama,
+        category: 'Mitra Jurusan',
+        title: m.nama,
+        subtitle: m.alamat ? `No. ${m.no} • ${m.alamat}` : `No. ${m.no} • Mitra Jurusan Administrasi Niaga Polinema`,
+        icon: Building2,
       });
     });
 
@@ -109,9 +122,10 @@ export default function NavbarSearchModal({ isOpen, onClose, onNavigate }) {
     const q = query.toLowerCase().trim();
     if (!q) {
       return [
-        { id: 'quick-profil', sectionId: 'profil-visi-misi', category: 'Profil', title: 'Visi, Misi & Budaya ADIBS BerAKSI', subtitle: 'Arah strategis Program Studi D-III Administrasi Bisnis', icon: BookOpen },
+        { id: 'quick-profil', sectionId: 'profil-visi-misi', category: 'Profil', title: 'Visi, Misi & Budaya ADBIS BerAKSI', subtitle: 'Arah strategis Program Studi D-III Administrasi Bisnis', icon: BookOpen },
         { id: 'quick-kurikulum', sectionId: 'kurikulum-obe', category: 'Kurikulum', title: 'Kurikulum OBE & OBA Tahun 2026', subtitle: '7 CPL, Pemetaan Mata Kuliah & Project Based Learning', icon: BookOpen },
         { id: 'quick-dosen', sectionId: 'dosen-page', category: 'Direktori', title: 'Daftar 30 Homebase Dosen', subtitle: 'Lampiran I Kepdir Polinema No. 578 Tahun 2024 (NIP/NIK & NIDN)', icon: Users },
+        { id: 'quick-mitra', sectionId: 'mitra-page', category: 'Direktori', title: 'Daftar 82 Mitra Jurusan', subtitle: 'Perusahaan, BUMN, perbankan & instansi mitra Administrasi Niaga', icon: Building2 },
         { id: 'quick-polling', sectionId: 'polling', category: 'Layanan', title: 'Polling Akademik Interaktif', subtitle: 'Suarakan prioritas praktikum & PBL semester ini', icon: Award },
       ];
     }
@@ -152,7 +166,7 @@ export default function NavbarSearchModal({ isOpen, onClose, onNavigate }) {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Ketik nama dosen, NIP/NIK, NIDN, mata kuliah, IBAC 2026..."
+            placeholder="Ketik nama dosen, mitra perusahaan, NIP/NIK, mata kuliah, IBAC 2026..."
             className="w-full pl-11 pr-4 py-3 rounded-[14px] border border-[#E6DDF0] bg-[#F5F2FF]/60 text-sm text-[#211832] placeholder:text-[#6D5B82] focus:outline-none focus:border-[#4B2E83] focus:ring-2 focus:ring-[#4B2E83]/20"
           />
         </div>

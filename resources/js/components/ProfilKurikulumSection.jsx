@@ -185,7 +185,7 @@ export default function ProfilKurikulumSection({ onNavigate }) {
                   Karakter &amp; Budaya Positif Program Studi
                 </span>
                 <h3 className="text-lg sm:text-xl font-extrabold text-[#211832] mt-0.5">
-                  Budaya Mahasiswa: ADIBS BerAKSI
+                  Budaya Mahasiswa: ADBIS BerAKSI
                 </h3>
               </div>
               <p className="text-xs text-[#6D5B82] max-w-md">

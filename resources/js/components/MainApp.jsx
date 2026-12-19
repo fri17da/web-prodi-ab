@@ -14,6 +14,7 @@ import ForumSection from './ForumSection';
 import BukuTamuSection from './BukuTamuSection';
 import PollingSection from './PollingSection';
 import GaleriSection from './GaleriSection';
+import DokumenSection from './DokumenSection';
 import BeritaSection from './BeritaSection';
 import Footer from './Footer';
 
@@ -34,6 +35,7 @@ const SECTION_IDS = [
   'buku-tamu',
   'polling',
   'galeri',
+  'dokumen',
   'berita',
 ];
 
@@ -281,6 +283,9 @@ export default function MainApp() {
 
             {/* Fitur 8: Galeri Dokumentasi + Modal Lightbox */}
             <GaleriSection />
+
+            {/* Dokumen & Pedoman Akademik (PDF) */}
+            <DokumenSection />
 
             {/* Fitur 9: Berita Utama + Modal Artikel Lengkap */}
             <BeritaSection

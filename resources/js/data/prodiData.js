@@ -268,7 +268,7 @@ export const kurikulum2026 = {
       deskripsi: 'Kegiatan pembelajaran etika profesional dan tata cara dalam jamuan formal bisnis.',
     },
     {
-      judul: 'PEL Expo Polinema',
+      judul: 'PBL Expo Polinema',
       deskripsi: 'Kegiatan pameran dan pengembangan kreativitas kewirausahaan mahasiswa Polinema.',
     },
     {
@@ -279,11 +279,38 @@ export const kurikulum2026 = {
 };
 
 export const budayaAksi = [
-  { huruf: 'A', nilai: 'Adaptif', deskripsi: 'Mampu menyesuaikan diri dengan perubahan dan perkembangan lingkungan.' },
-  { huruf: 'K', nilai: 'Kreatif', deskripsi: 'Mampu menghasilkan gagasan dan ide baru yang bernilai.' },
-  { huruf: 'K', nilai: 'Komunikatif', deskripsi: 'Mampu menyampaikan informasi dan berinteraksi secara efektif.' },
-  { huruf: 'S', nilai: 'Spirit dan Sportif', deskripsi: 'Memiliki semangat dalam menjalankan kegiatan serta menjunjung tinggi sikap sportif.' },
-  { huruf: 'I', nilai: 'Inisiatif dan Inovatif', deskripsi: 'Mampu mengambil langkah secara mandiri serta menciptakan pembaruan yang bermanfaat.' },
+  {
+    huruf: 'A',
+    nilai: 'Adaptif dan Aktif',
+    poin: [
+      { kata: 'Adaptif', arti: 'Mampu menyesuaikan diri dengan perubahan dan perkembangan lingkungan.' },
+      { kata: 'Aktif', arti: 'Berpartisipasi secara langsung dan berperan dalam kegiatan akademik maupun organisasi.' },
+    ],
+  },
+  {
+    huruf: 'K',
+    nilai: 'Kreatif dan Komunikatif',
+    poin: [
+      { kata: 'Kreatif', arti: 'Mampu menghasilkan gagasan dan ide baru yang bernilai.' },
+      { kata: 'Komunikatif', arti: 'Mampu menyampaikan informasi dan berinteraksi secara efektif.' },
+    ],
+  },
+  {
+    huruf: 'S',
+    nilai: 'Spirit dan Sportif',
+    poin: [
+      { kata: 'Spirit', arti: 'Memiliki semangat dan antusiasme tinggi dalam menjalankan setiap kegiatan.' },
+      { kata: 'Sportif', arti: 'Menjunjung tinggi sikap jujur, adil, dan terbuka dalam berinteraksi maupun berkompetisi.' },
+    ],
+  },
+  {
+    huruf: 'I',
+    nilai: 'Inisiatif dan Inovatif',
+    poin: [
+      { kata: 'Inisiatif', arti: 'Mampu mengambil langkah secara mandiri dan tanggap tanpa menunggu perintah.' },
+      { kata: 'Inovatif', arti: 'Mampu menciptakan pembaruan dan solusi praktis yang bermanfaat.' },
+    ],
+  },
 ];
 
 export const infoPersainganVokasi = {
@@ -923,4 +950,34 @@ export const pollOptions = [
   { id: 'praktikum-lab-digital', label: 'Praktikum Lab Komputer, Business Typing & Kearsipan', votes: 19 },
   { id: 'bahasa-asing-bisnis', label: 'Pelatihan Bahasa Bisnis (Inggris, Jepang & Mandarin)', votes: 17 },
   { id: 'kompetisi-ibac-plan', label: 'Pembinaan Kompetisi IBAC, Business Plan & Web Design', votes: 16 },
+];
+
+export const dataDokumen = [
+  {
+    id: 'kurikulum-profil',
+    judul: 'Profil & Kurikulum D-III Administrasi Bisnis',
+    namaFileAsli: '18. D3 Administrasi Bisnis.pdf',
+    url: '/dokumen/kurikulum-profil-d3-adbis.pdf',
+    kategori: 'Profil & Kurikulum',
+    ukuran: '15,1 MB',
+    deskripsi: 'Dokumen resmi profil dan struktur kurikulum Program Studi D-III Administrasi Bisnis Politeknik Negeri Malang.',
+  },
+  {
+    id: 'pedoman-magang-2026',
+    judul: 'Pedoman Magang Wajib D3 Adbis 2026',
+    namaFileAsli: 'Pedoman Magang Wajib D3 Adbis 2026.pdf',
+    url: '/dokumen/pedoman-magang-wajib-d3-adbis-2026.pdf',
+    kategori: 'Magang / PKL',
+    ukuran: '1,9 MB',
+    deskripsi: 'Panduan pelaksanaan, tata tertib, dan pelaporan kegiatan Magang Wajib bagi mahasiswa D-III Administrasi Bisnis tahun 2026.',
+  },
+  {
+    id: 'pedoman-ta-2026',
+    judul: 'Pedoman Tugas Akhir (TA) D3 Revisi 2026',
+    namaFileAsli: 'PEDOMAN TA D3 REVISI TAHUN 2026 FIX Jilid.pdf',
+    url: '/dokumen/pedoman-ta-d3-2026.pdf',
+    kategori: 'Tugas Akhir',
+    ukuran: '3,0 MB',
+    deskripsi: 'Buku pedoman penyusunan, bimbingan, dan penulisan Tugas Akhir Diploma III edisi revisi tahun 2026.',
+  },
 ];

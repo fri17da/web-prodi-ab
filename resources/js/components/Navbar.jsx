@@ -18,6 +18,7 @@ import {
   Sparkles,
   GraduationCap,
   Building2,
+  FileText,
 } from 'lucide-react';
 import NavbarDropdown from './navbar/NavbarDropdown';
 import MobileAccordionGroup from './navbar/MobileAccordionGroup';
@@ -98,6 +99,11 @@ const LAYANAN_ITEMS = [
     id: 'galeri',
     label: 'Galeri Dokumentasi',
     icon: ImageIcon,
+  },
+  {
+    id: 'dokumen',
+    label: 'Dokumen & Pedoman (PDF)',
+    icon: FileText,
   },
 ];
 
@@ -242,19 +248,19 @@ export default function Navbar({ activeSection, onNavigate }) {
         </div>
       </div>
 
-      {/* Modern White Sticky University Navbar */}
+      {/* Floating Sticky Rounded Navbar Wrapper */}
       <header
         ref={navContainerRef}
-        className={`sticky top-0 z-50 border-b transition-all duration-[250ms] ease-out ${
-          scrolled
-            ? 'bg-white/95 backdrop-blur-md border-[#E6DDF0] shadow-[0_10px_30px_-10px_rgba(33,24,50,0.14)]'
-            : 'bg-white border-[#E6DDF0]/85 shadow-[0_4px_20px_-8px_rgba(33,24,50,0.08)]'
-        }`}
+        className="sticky top-3 z-50 px-3 sm:px-6 lg:px-8 pt-3 pointer-events-none"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div className="max-w-7xl mx-auto relative pointer-events-auto">
           <nav
             aria-label="Navigasi utama Program Studi D-III Administrasi Bisnis"
-            className="h-[72px] sm:h-[76px] flex items-center justify-between gap-3"
+            className={`rounded-[20px] px-4 sm:px-6 lg:px-7 h-[74px] sm:h-[78px] flex items-center justify-between gap-3 border transition-all duration-[250ms] ease-out ${
+              scrolled
+                ? 'bg-white/90 backdrop-blur-md border-[#E6DDF0] shadow-[0_14px_38px_-10px_rgba(75,46,131,0.22)]'
+                : 'bg-white border-[#E6DDF0]/90 shadow-[0_10px_30px_-10px_rgba(75,46,131,0.14)]'
+            }`}
           >
             {/* Logo + Nama Program Studi (Kiri) */}
             <a

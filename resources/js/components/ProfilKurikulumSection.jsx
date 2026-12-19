@@ -17,7 +17,6 @@ import {
   BarChart3,
   Image as ImageIcon,
   Newspaper,
-  TrendingUp,
   Layers,
   ShieldCheck,
 } from 'lucide-react';
@@ -30,7 +29,6 @@ import {
   kompetensiBidangKeahlian,
   kurikulum2026,
   budayaAksi,
-  infoPersainganVokasi,
 } from '../data/prodiData';
 
 export default function ProfilKurikulumSection({ onNavigate }) {
@@ -189,21 +187,30 @@ export default function ProfilKurikulumSection({ onNavigate }) {
                 </h3>
               </div>
               <p className="text-xs text-[#6D5B82] max-w-md">
-                Lima nilai karakter utama agar mahasiswa tampil profesional, aktif, dan siap menghadapi tantangan kerja.
+                Empat pilar nilai karakter utama agar mahasiswa tampil profesional, aktif, dan siap menghadapi tantangan kerja.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {budayaAksi.map((item) => (
                 <div
                   key={item.nilai}
-                  className="bg-gradient-to-b from-white to-[#F7F3FC] rounded-2xl p-4 border border-[#E6DDF0] hover:border-[#FFC94A] transition-all space-y-2"
+                  className="bg-gradient-to-b from-white to-[#F7F3FC] rounded-2xl p-5 border border-[#E6DDF0] hover:border-[#FFC94A] transition-all space-y-3"
                 >
-                  <div className="w-9 h-9 rounded-xl bg-[#211832] text-[#FFC94A] font-black text-base flex items-center justify-center shadow-xs">
-                    {item.huruf}
+                  <div className="flex items-center gap-3">
+                    <div className="w-9 h-9 rounded-xl bg-[#211832] text-[#FFC94A] font-black text-base flex items-center justify-center shadow-xs shrink-0">
+                      {item.huruf}
+                    </div>
+                    <h4 className="font-extrabold text-sm text-[#211832] leading-snug">{item.nilai}</h4>
                   </div>
-                  <h4 className="font-extrabold text-sm text-[#211832]">{item.nilai}</h4>
-                  <p className="text-xs text-[#6D5B82] leading-relaxed">{item.deskripsi}</p>
+                  <div className="space-y-2.5 pt-1 border-t border-[#E6DDF0]/70">
+                    {item.poin.map((p) => (
+                      <div key={p.kata} className="text-xs leading-relaxed">
+                        <span className="font-bold text-[#4B2E83]">{p.kata}:</span>{' '}
+                        <span className="text-[#6D5B82]">{p.arti}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               ))}
             </div>
@@ -312,25 +319,6 @@ export default function ProfilKurikulumSection({ onNavigate }) {
                       Posisi: {karier.peran}
                     </div>
                   </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="bg-gradient-to-br from-[#43295F] to-[#211832] text-white rounded-3xl p-6 border border-purple-800/40 shadow-md space-y-3">
-              <div className="flex items-center gap-2 text-[#FFC94A] text-xs font-extrabold uppercase tracking-wider">
-                <TrendingUp className="w-4 h-4" /> Persaingan Masuk Vokasi &amp; Mitra DUDI
-              </div>
-              <p className="text-xs text-purple-100/90 leading-relaxed">
-                {infoPersainganVokasi.ringkasan}
-              </p>
-              <div className="flex flex-wrap gap-1.5 pt-1">
-                {infoPersainganVokasi.atributData.map((attr) => (
-                  <span
-                    key={attr}
-                    className="text-[10px] font-semibold bg-white/10 text-purple-100 px-2.5 py-1 rounded-full border border-white/15"
-                  >
-                    {attr}
-                  </span>
                 ))}
               </div>
             </div>

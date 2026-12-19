@@ -83,7 +83,7 @@ export default function HeroSection({ onNavigate }) {
 
             {/* Hero Headline */}
             <h1 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold text-white tracking-tight leading-[1.12] drop-shadow-sm">
-              Membangun Profesional Bisnis Masa Depan
+              Membangun Profesional Administrasi Bisnis Masa Depan
             </h1>
 
             {/* Hero Description */}

@@ -1,6 +1,25 @@
 import React from 'react';
-import { MapPin, Mail, Phone, ExternalLink, ShieldCheck } from 'lucide-react';
+import { MapPin, Mail, Phone, ExternalLink, ShieldCheck, MessageCircle } from 'lucide-react';
 import { prodiInfo } from '../data/prodiData';
+
+function InstagramIcon({ className = 'w-4 h-4' }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  );
+}
 
 export default function Footer({ onNavigate }) {
   return (
@@ -100,6 +119,11 @@ export default function Footer({ onNavigate }) {
                 </button>
               </li>
               <li>
+                <button onClick={() => onNavigate('dokumen')} className="hover:text-white transition-colors flex items-center gap-1.5">
+                  • Dokumen & Pedoman (PDF)
+                </button>
+              </li>
+              <li>
                 <button onClick={() => onNavigate('berita')} className="hover:text-white transition-colors flex items-center gap-1.5">
                   • Berita Utama & Capaian
                 </button>
@@ -137,9 +161,64 @@ export default function Footer({ onNavigate }) {
               <span>(0341) 404424 / 404425</span>
             </div>
 
-            <div className="flex items-center gap-2.5 text-xs text-purple-200/80">
-              <Mail className="w-4 h-4 text-[#FFC94A] shrink-0" />
-              <span>adm.bisnis@polinema.ac.id</span>
+            <a
+              href="https://wa.me/6285117479099"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-start gap-2.5 text-xs text-purple-200/80 hover:text-[#FFC94A] transition-colors"
+            >
+              <MessageCircle className="w-4 h-4 text-[#FFC94A] shrink-0 mt-0.5" />
+              <span>
+                <span className="block text-[10px] text-purple-200/60">WhatsApp Call Center (SPMB/Umum)</span>
+                0851-1747-9099
+              </span>
+            </a>
+
+            <a
+              href="mailto:administrasiniaga@polinema.ac.id"
+              className="flex items-start gap-2.5 text-xs text-purple-200/80 hover:text-[#FFC94A] transition-colors"
+            >
+              <Mail className="w-4 h-4 text-[#FFC94A] shrink-0 mt-0.5" />
+              <span className="break-all">
+                <span className="block text-[10px] text-purple-200/60">Email Jurusan Administrasi Niaga</span>
+                administrasiniaga@polinema.ac.id
+              </span>
+            </a>
+
+            <a
+              href="mailto:humas@polinema.ac.id"
+              className="flex items-start gap-2.5 text-xs text-purple-200/80 hover:text-[#FFC94A] transition-colors"
+            >
+              <Mail className="w-4 h-4 text-[#FFC94A] shrink-0 mt-0.5" />
+              <span className="break-all">
+                <span className="block text-[10px] text-purple-200/60">Email Humas Polinema</span>
+                humas@polinema.ac.id
+              </span>
+            </a>
+
+            <div className="pt-2 space-y-2 border-t border-purple-900/50">
+              <a
+                href="https://www.instagram.com/d3adbis_polinema/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-xs text-purple-200/80 hover:text-[#FFC94A] transition-colors"
+              >
+                <InstagramIcon className="w-4 h-4 text-[#FFC94A] shrink-0" />
+                <span>
+                  <span className="text-purple-200/60">IG Prodi:</span> @d3adbis_polinema
+                </span>
+              </a>
+              <a
+                href="https://www.instagram.com/anpolinema/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 text-xs text-purple-200/80 hover:text-[#FFC94A] transition-colors"
+              >
+                <InstagramIcon className="w-4 h-4 text-[#FFC94A] shrink-0" />
+                <span>
+                  <span className="text-purple-200/60">IG Jurusan:</span> @anpolinema
+                </span>
+              </a>
             </div>
 
             <a

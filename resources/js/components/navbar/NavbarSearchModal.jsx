@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
-import { Search, ArrowRight, Users, GraduationCap, Award, BookOpen, Monitor, Newspaper, Image as ImageIcon, Building2 } from 'lucide-react';
+import { Search, ArrowRight, Users, GraduationCap, Award, BookOpen, Monitor, Newspaper, Image as ImageIcon, Building2, FileText } from 'lucide-react';
 import Modal from '../ui/Modal';
 import {
   dataDosen,
@@ -9,6 +9,7 @@ import {
   kurikulum2026,
   fasilitasProdi,
   dataGaleri,
+  dataDokumen,
   beritaUtama,
 } from '../../data/prodiData';
 
@@ -103,6 +104,17 @@ export default function NavbarSearchModal({ isOpen, onClose, onNavigate }) {
         title: g.judul,
         subtitle: `${g.kategori} • ${g.tanggal}`,
         icon: ImageIcon,
+      });
+    });
+
+    dataDokumen.forEach((doc) => {
+      items.push({
+        id: `dokumen-${doc.id}`,
+        sectionId: 'dokumen',
+        category: 'Dokumen PDF',
+        title: doc.judul,
+        subtitle: `${doc.kategori} • ${doc.ukuran}`,
+        icon: FileText,
       });
     });
 

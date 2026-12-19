@@ -1,6 +1,5 @@
 import React from 'react';
 import {
-  Award,
   ArrowRight,
   Building2,
   Users,
@@ -43,10 +42,10 @@ export default function HeroSection({ onNavigate }) {
   ];
 
   return (
-    <section id="beranda" className="relative pb-10 sm:pb-14">
+    <section id="beranda" className="relative pb-10 sm:pb-14 -mt-[86px] sm:-mt-[90px]">
       {/* Full-bleed Campus Hero Banner (Kingston University inspired) */}
       <div
-        className="relative min-h-[540px] sm:min-h-[580px] lg:min-h-[620px] flex items-center overflow-hidden bg-[#211832]"
+        className="relative min-h-[620px] sm:min-h-[660px] lg:min-h-[700px] flex items-center overflow-hidden bg-[#211832]"
         style={{
           backgroundImage: "url('/images/campus.png')",
           backgroundSize: 'cover',
@@ -67,19 +66,13 @@ export default function HeroSection({ onNavigate }) {
           aria-hidden="true"
         />
 
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-24 sm:pt-16 sm:pb-28">
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-24 sm:pt-36 sm:pb-28">
           <div className="max-w-2xl space-y-6">
-            {/* Academic Identity Badge */}
-            <div className="inline-flex flex-wrap items-center gap-2 bg-white/12 backdrop-blur-md border border-white/20 rounded-full px-4 py-1.5 text-xs text-white">
-              <Award className="w-3.5 h-3.5 text-[#E5A900] shrink-0" aria-hidden="true" />
-              <span className="font-medium tracking-wide">
-                {prodiInfo.nama} • {prodiInfo.kampus}
-              </span>
-              <span className="text-white/40 hidden sm:inline">•</span>
-              <span className="text-[#E5A900] font-semibold hidden sm:inline">
-                Akreditasi {prodiInfo.akreditasi}
-              </span>
-            </div>
+            {/* Short Program Tag (info akreditasi lengkap sudah di top bar) */}
+            <span className="inline-flex items-center gap-2 bg-white/12 backdrop-blur-md border border-white/20 rounded-full px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-white">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#E5A900]" aria-hidden="true" />
+              Program Vokasi
+            </span>
 
             {/* Hero Headline */}
             <h1 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold text-white tracking-tight leading-[1.12] drop-shadow-sm">

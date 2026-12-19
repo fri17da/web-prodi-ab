@@ -105,6 +105,16 @@ const LAYANAN_ITEMS = [
     label: 'Dokumen & Pedoman (PDF)',
     icon: FileText,
   },
+  {
+    id: 'forum',
+    label: 'Forum Diskusi',
+    icon: MessageSquare,
+  },
+  {
+    id: 'buku-tamu',
+    label: 'Buku Tamu Digital',
+    icon: BookMarked,
+  },
 ];
 
 export default function Navbar({ activeSection, onNavigate }) {
@@ -285,7 +295,7 @@ export default function Navbar({ activeSection, onNavigate }) {
 
             {/* Desktop Menu (Kanan) */}
             <div className="hidden lg:flex items-center gap-1 xl:gap-1.5">
-              {/* Home */}
+              {/* Beranda */}
               <a
                 href="#beranda"
                 onClick={(e) => handleLinkClick(e, 'beranda')}
@@ -296,7 +306,7 @@ export default function Navbar({ activeSection, onNavigate }) {
                   className={`w-3.5 h-3.5 ${activeSection === 'beranda' ? 'text-[#F4B400]' : ''}`}
                   aria-hidden="true"
                 />
-                <span>Home</span>
+                <span>Beranda</span>
               </a>
 
               {/* Profil Dropdown */}
@@ -314,10 +324,10 @@ export default function Navbar({ activeSection, onNavigate }) {
                 buttonRef={profilBtnRef}
               />
 
-              {/* Direktori Akademik Dropdown */}
+              {/* Akademik Dropdown */}
               <NavbarDropdown
                 id="dropdown-direktori-akademik"
-                label="Direktori Akademik"
+                label="Akademik"
                 items={AKADEMIK_ITEMS}
                 activeSection={activeSection}
                 isOpen={openDropdown === 'akademik'}
@@ -329,10 +339,10 @@ export default function Navbar({ activeSection, onNavigate }) {
                 buttonRef={akademikBtnRef}
               />
 
-              {/* Layanan & Arsip Dropdown */}
+              {/* Layanan Dropdown */}
               <NavbarDropdown
                 id="dropdown-layanan-arsip"
-                label="Layanan & Arsip"
+                label="Layanan"
                 items={LAYANAN_ITEMS}
                 activeSection={activeSection}
                 isOpen={openDropdown === 'layanan'}
@@ -355,27 +365,27 @@ export default function Navbar({ activeSection, onNavigate }) {
                 <span>Berita</span>
               </a>
 
-              {/* Forum */}
+              {/* Forum (tampil langsung di layar xl, tetap tersedia di dropdown Layanan pada lg) */}
               <a
                 href="#forum"
                 onClick={(e) => handleLinkClick(e, 'forum')}
                 aria-current={activeSection === 'forum' ? 'page' : undefined}
-                className={directLinkClass('forum')}
+                className={`${directLinkClass('forum')} hidden xl:flex`}
               >
                 <span>Forum</span>
               </a>
 
-              {/* Buku Tamu */}
+              {/* Buku Tamu (tampil langsung di layar xl, tetap tersedia di dropdown Layanan pada lg) */}
               <a
                 href="#buku-tamu"
                 onClick={(e) => handleLinkClick(e, 'buku-tamu')}
                 aria-current={activeSection === 'buku-tamu' ? 'page' : undefined}
-                className={directLinkClass('buku-tamu')}
+                className={`${directLinkClass('buku-tamu')} hidden xl:flex`}
               >
                 <span>Buku Tamu</span>
               </a>
 
-              {/* Search Button */}
+              {/* Cari Button */}
               <button
                 type="button"
                 onClick={() => {
@@ -386,7 +396,7 @@ export default function Navbar({ activeSection, onNavigate }) {
                 className="cursor-pointer ml-1 inline-flex items-center gap-1.5 px-3 py-2 rounded-[10px] border border-[#E6DDF0] bg-[#F5F2FF] hover:bg-[#4B2E83] text-[#4B2E83] hover:text-white text-[13px] font-semibold transition-all duration-[250ms] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4B400]"
               >
                 <Search className="w-3.5 h-3.5" aria-hidden="true" />
-                <span className="hidden xl:inline">Search</span>
+                <span className="hidden xl:inline">Cari</span>
               </button>
             </div>
 
@@ -422,7 +432,7 @@ export default function Navbar({ activeSection, onNavigate }) {
               id="mobile-navigation-drawer"
               className="lg:hidden absolute left-0 right-0 top-full mt-2.5 bg-white/98 backdrop-blur-xl rounded-[20px] border border-[#E6DDF0] p-4 space-y-2.5 shadow-[0_22px_50px_-12px_rgba(33,24,50,0.28)] max-h-[78vh] overflow-y-auto z-50"
             >
-              {/* Home */}
+              {/* Beranda */}
               <a
                 href="#beranda"
                 onClick={(e) => handleLinkClick(e, 'beranda')}
@@ -436,7 +446,7 @@ export default function Navbar({ activeSection, onNavigate }) {
                   className={`w-4 h-4 ${activeSection === 'beranda' ? 'text-[#F4B400]' : 'text-[#4B2E83]'}`}
                   aria-hidden="true"
                 />
-                Home
+                Beranda
               </a>
 
               {/* Accordion: Profil */}
@@ -451,10 +461,10 @@ export default function Navbar({ activeSection, onNavigate }) {
                 onSelect={handleLinkClick}
               />
 
-              {/* Accordion: Direktori Akademik */}
+              {/* Accordion: Akademik */}
               <MobileAccordionGroup
                 id="mobile-accordion-akademik"
-                label="Direktori Akademik"
+                label="Akademik"
                 icon={BookOpen}
                 items={AKADEMIK_ITEMS}
                 isExpanded={mobileAccordion.akademik}
@@ -463,10 +473,10 @@ export default function Navbar({ activeSection, onNavigate }) {
                 onSelect={handleLinkClick}
               />
 
-              {/* Accordion: Layanan & Arsip */}
+              {/* Accordion: Layanan */}
               <MobileAccordionGroup
                 id="mobile-accordion-layanan"
-                label="Layanan & Arsip"
+                label="Layanan"
                 icon={BookMarked}
                 items={LAYANAN_ITEMS}
                 isExpanded={mobileAccordion.layanan}
